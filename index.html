@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050911">
+<title>Rudra Crypto Pro v4 • HTF Duo + Turtle CTA Desk</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;background:#050911;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;padding:6px 6px 32px}
+  .wrap{max-width:1160px;width:100%;margin:0 auto;overflow-x:hidden}
+  .grid-main>div,.card,.ticket,.mbox,.sfield,.cbox,.hero{min-width:0;max-width:100%}
+  .tbl-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mval,.msub{overflow-wrap:anywhere}
+  .plan-tog{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:7px}
+  .ptbtn{background:#050911;border:1px solid #334155;color:#94a3b8;padding:5px 4px;border-radius:7px;font-size:9.5px;font-weight:900;cursor:pointer;text-align:center}
+  .ptbtn.on{background:#0c2d48;border-color:#38bdf8;color:#e0f2fe}
+  .bplan{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+  .bp-box{background:#050911;border:1px solid #1e293b;border-radius:8px;padding:6px 7px;min-width:0}
+  .bp-lbl{font-size:8px;font-weight:800;color:#94a3b8;letter-spacing:.2px}
+  .bp-val{font-size:12px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .bp-sub{font-size:9px;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  .topbar{position:sticky;top:0;z-index:99;background:rgba(5,9,17,.96);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b;padding:7px 0;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:14px;background:linear-gradient(90deg,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.3px}
+  .ws-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;border:1px solid #334155;background:#0f172a;color:#94a3b8;cursor:pointer}
+  .ws-pill.live{border-color:#166534;background:#052e16;color:#86efac}
+  .ws-pill.warn{border-color:#92400e;background:#2b1b05;color:#fde68a}
+  .dot{width:7px;height:7px;border-radius:50%;background:#64748b}
+  .ws-pill.live .dot{background:#22c55e;box-shadow:0 0 8px #22c55e;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .tps{font-size:10px;font-weight:900;color:#4ade80;font-variant-numeric:tabular-nums;background:#052e16;border:1px solid #14532d;padding:2px 6px;border-radius:6px}
+  .ctrl-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .pill{background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:4px 7px;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .pill.on{background:#1d4ed8;border-color:#3b82f6;color:#fff}
+  .cd-pill{background:#0c1629;border:1px solid #1e3a5f;color:#7dd3fc;padding:4px 7px;border-radius:7px;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+
+  .eng-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+  .etab{background:#0b1220;border:1.5px solid #1e293b;border-radius:10px;padding:7px 8px;cursor:pointer;text-align:center;transition:all .15s}
+  .etab.on{border-color:#38bdf8;background:linear-gradient(180deg,#0f2342,#0b1220);box-shadow:0 0 14px rgba(56,189,248,.16)}
+  .etab .et-t{font-size:11px;font-weight:900;color:#f8fafc}
+  .etab .et-s{font-size:9px;color:#94a3b8;margin-top:1px}
+
+  .hero{border-radius:11px;padding:9px 11px;border:1.5px solid #334155;background:#0b1220;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .hero.bull{border-color:#16a34a;background:linear-gradient(120deg,#052414,#0a1624 65%,#0b1220)}
+  .hero.bear{border-color:#dc2626;background:linear-gradient(120deg,#25090d,#140c18 65%,#0b1220)}
+  .hero.mix{border-color:#d97706;background:linear-gradient(120deg,#231705,#0d1526 65%,#0b1220)}
+  .hero-t{font-size:12px;font-weight:900;letter-spacing:.2px}
+  .hero-s{font-size:10px;color:#94a3b8;margin-top:2px}
+  .hero-kpis{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+  @media(min-width:600px){.strip{grid-template-columns:repeat(5,1fr)}}
+  @media(min-width:960px){.strip{grid-template-columns:repeat(9,1fr)}}
+  .cbox{background:#0b1220;border:1px solid #1e293b;border-radius:9px;padding:6px 5px;cursor:pointer;transition:border-color .15s,background .18s}
+  .cbox.sel{border-color:#38bdf8;box-shadow:0 0 0 1px rgba(56,189,248,.5);background:#0d1c33}
+  .cbox.fl-g{background:rgba(22,163,74,.24)!important}
+  .cbox.fl-r{background:rgba(220,38,38,.24)!important}
+  .cb-top{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:900}
+  .cb-px{font-size:11.5px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .cb-tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+
+  .grid-main{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:940px){.grid-main{grid-template-columns:1.55fr 1fr;align-items:start}}
+  .card{background:#0b1220;border:1px solid #1e293b;border-radius:12px;padding:10px;margin-bottom:9px}
+  .chdr{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .ctitle{font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:.25px}
+  .price-big{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;transition:color .12s}
+
+  .tv-wrap{position:relative;border:1px solid #1e293b;border-radius:10px;overflow:hidden;background:#050911}
+  #tvChart{width:100%;height:305px}
+  @media(min-width:940px){#tvChart{height:380px}}
+  .tv-leg{position:absolute;top:6px;left:8px;z-index:10;display:flex;gap:7px;flex-wrap:wrap;font-size:9px;font-weight:800;pointer-events:none;background:rgba(5,9,17,.84);padding:3px 7px;border-radius:6px;border:1px solid #1e293b}
+
+  .tf-row{display:flex;gap:3px;align-items:center}
+  .tf-btn{background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:3px 7px;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer}
+  .tf-btn.on{background:#1d4ed8;border-color:#3b82f6;color:#fff}
+
+  .badge{display:inline-block;padding:1.5px 5px;border-radius:99px;font-size:8.5px;font-weight:900;letter-spacing:.15px}
+  .b-long{background:#052e16;color:#4ade80;border:1px solid #166534}
+  .b-short{background:#2a0b0e;color:#f87171;border:1px solid #7f1d1d}
+  .b-arm{background:#2b1b05;color:#fbbf24;border:1px solid #92400e}
+  .b-sqz{background:#082f49;color:#38bdf8;border:1px solid #0369a1}
+  .b-conf{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+  .b-clash{background:#451a03;color:#fde68a;border:1px solid #f59e0b}
+  .b-flt{background:#0f172a;color:#94a3b8;border:1px solid #334155}
+
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:10.5px;font-variant-numeric:tabular-nums}
+  th{text-align:left;color:#64748b;font-size:9px;font-weight:800;padding:4px 5px;border-bottom:1px solid #1e293b;white-space:nowrap}
+  td{padding:6px 5px;border-bottom:1px solid #111c30;white-space:nowrap}
+  tr.rrow{cursor:pointer}
+  tr.rrow:hover{background:#101b30}
+  tr.rrow.sel{background:#0f2038}
+
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+  .mbox{background:#060b16;border:1px solid #1e293b;border-radius:8px;padding:7px 8px}
+  .mlbl{font-size:8.5px;color:#94a3b8;font-weight:800}
+  .mval{font-size:12.5px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .msub{font-size:9.5px;color:#64748b;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  .ticket{border:1.5px solid #1e3a5f;background:linear-gradient(180deg,#091426,#060b16);border-radius:11px;padding:10px;margin-bottom:9px}
+  .srow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:7px}
+  .sfield{background:#050911;border:1px solid #1e293b;border-radius:7px;padding:4px 6px}
+  .sfield label{display:block;font-size:8px;color:#94a3b8;font-weight:800}
+  .sfield input,.sfield select{width:100%;background:transparent;border:0;color:#f8fafc;font-size:12px;font-weight:900;outline:none;margin-top:1px}
+  .sfield select option{background:#0b1220;color:#f8fafc}
+
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+  .abtn{padding:9px 8px;border-radius:8px;border:1px solid transparent;font-weight:900;font-size:11.5px;cursor:pointer;color:#fff;text-align:center;text-decoration:none}
+  .b-g{background:#15803d;border-color:#22c55e}
+  .b-r{background:#b91c1c;border-color:#ef4444}
+  .b-c{background:#1e3a5f;border-color:#38bdf8;color:#e0f2fe}
+  .b-d{background:#1e293b;border-color:#475569;color:#e2e8f0}
+
+  .broker-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+  .bk-btn{background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:6px 4px;border-radius:7px;font-size:9.5px;font-weight:800;text-align:center;text-decoration:none;display:block}
+  .bk-btn:hover{border-color:#38bdf8;color:#fff}
+
+  .logbox{max-height:155px;overflow:auto;font-size:10.5px;font-variant-numeric:tabular-nums}
+  .litem{display:flex;justify-content:space-between;align-items:center;padding:5px 6px;border-bottom:1px solid #111c30;gap:6px}
+  .pos-card{display:none;background:#050911;border:1px solid #38bdf8;border-radius:8px;padding:8px;margin-top:7px}
+  .grn{color:#4ade80}.red{color:#f87171}.amb{color:#fbbf24}.cyn{color:#38bdf8}.pur{color:#c084fc}.mut{color:#94a3b8}
+  .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0ea5e9;color:#050911;font-weight:900;font-size:11.5px;padding:7px 14px;border-radius:99px;display:none;z-index:999;box-shadow:0 4px 18px rgba(14,165,233,.4)}
+  .disc{font-size:9.5px;color:#64748b;text-align:center;margin-top:8px;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-row">
+      <span class="brand">⚡ RUDRA CRYPTO PRO v4</span>
+      <button id="wsPill" class="ws-pill warn" onclick="switchVenue()" title="Tap to switch Bybit / Binance Live WS">
+        <span class="dot"></span><span id="wsTxt">BOOTING...</span>
+      </button>
+      <span id="tpsLbl" class="tps">0 t/s</span>
+    </div>
+    <div class="ctrl-row">
+      <span id="utcCd" class="cd-pill">4H:--:-- | 1D:--:--</span>
+      <button class="pill" onclick="boot()" title="Resync all 9 coins">↻ Sync</button>
+      <button id="btnCurr" class="pill on" onclick="toggleCurr()">₹ INR + $</button>
+      <a class="pill" href="https://rudra-practice-web.onrender.com" target="_blank">🎯 Nifty</a>
+    </div>
+  </div>
+
+  <div class="eng-tabs">
+    <div class="etab on" data-eng="DUO" onclick="setEngine('DUO')">
+      <div class="et-t">⚡ HTF DUO AGG-100</div>
+      <div class="et-s">Big-3 SUB 4H + Alt-5 SQZ 1D</div>
+    </div>
+    <div class="etab" data-eng="TURTLE" onclick="setEngine('TURTLE')">
+      <div class="et-t">🐢 TURTLE CTA v4</div>
+      <div class="et-s">1D 20D/10D + BTC 200 SMA</div>
+    </div>
+    <div class="etab" data-eng="BOTH" onclick="setEngine('BOTH')">
+      <div class="et-t">🧩 UNIFIED + CLASH</div>
+      <div class="et-s">Confluence &amp; Overlap Guard</div>
+    </div>
+  </div>
+
+  <div id="heroBar" class="hero">
+    <div>
+      <div id="regTitle" class="hero-t cyn">SYNCING HTF DUO (4H+1D) &amp; TURTLE CTA REGIMES...</div>
+      <div id="regSub" class="hero-s">BTC 1D EMA20/50 (HTF Duo) + BTC 200D SMA (Turtle) • Zero-Lookahead Chronological Desk</div>
+    </div>
+    <div class="hero-kpis">
+      <div>BTC: <span id="regBtc" class="cyn">--</span></div>
+      <div>Duo 1D: <span id="regDuo" class="amb">--</span></div>
+      <div>Turtle 200D: <span id="regTurt" class="amb">--</span></div>
+    </div>
+  </div>
+
+  <div id="coinStrip" class="strip"></div>
+
+  <div class="grid-main">
+    <div>
+      <div class="card">
+        <div class="chdr">
+          <div>
+            <span id="selSym" style="font-size:11px;font-weight:900;color:#94a3b8">BTCUSDT PERP • LIVE CHART</span>
+            <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
+              <span id="selLtp" class="price-big">--</span>
+              <span id="selStatus" class="badge b-flt">SYNCING</span>
+              <span id="selSyncBadge" class="badge b-flt" style="display:none">--</span>
+            </div>
+          </div>
+          <div class="tf-row">
+            <button class="tf-btn" data-tf="15m" onclick="setTf('15m')">15m</button>
+            <button class="tf-btn" data-tf="1h" onclick="setTf('1h')">1H</button>
+            <button class="tf-btn on" data-tf="4h" onclick="setTf('4h')">4H</button>
+            <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
+          </div>
+        </div>
+
+        <div class="tv-wrap">
+          <div id="tvLeg" class="tv-leg"></div>
+          <div id="tvChart"></div>
+        </div>
+
+        <div class="mgrid">
+          <div class="mbox">
+            <div id="m1Lbl" class="mlbl">BREAKOUT LONG</div>
+            <div id="m1Val" class="mval grn">--</div>
+            <div id="m1Sub" class="msub">--</div>
+          </div>
+          <div class="mbox">
+            <div id="m2Lbl" class="mlbl">BREAKDOWN SHORT</div>
+            <div id="m2Val" class="mval red">--</div>
+            <div id="m2Sub" class="msub">--</div>
+          </div>
+          <div class="mbox">
+            <div id="m3Lbl" class="mlbl">TARGET / TRAIL EXIT</div>
+            <div id="m3Val" class="mval amb">--</div>
+            <div id="m3Sub" class="msub">--</div>
+          </div>
+          <div class="mbox">
+            <div id="m4Lbl" class="mlbl">FILTER / VOLATILITY</div>
+            <div id="m4Val" class="mval cyn">--</div>
+            <div id="m4Sub" class="msub">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chdr">
+          <span class="ctitle">📡 9-COIN LIVE RADAR (BIG-3 4H + ALT-5 SQZ + LINK CTA)</span>
+          <span id="radarSub" class="mut" style="font-size:9.5px;font-weight:800">Delta GST: 0.024% / 0.059%</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>COIN</th>
+                <th>ENGINE</th>
+                <th>LTP</th>
+                <th>REGIME / SQZ</th>
+                <th>FILTER (FZ / ATR)</th>
+                <th>LIVE TRIGGER / STATUS</th>
+                <th>TURTLE</th>
+              </tr>
+            </thead>
+            <tbody id="radarBody">
+              <tr><td colspan="7" class="mut" style="text-align:center;padding:12px">Scanning 4H, 1D &amp; Funding history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="ticket">
+        <div class="chdr" style="margin-bottom:6px">
+          <span class="ctitle">🚀 LIVE ORDER TICKET ($1K INDIAN DESK)</span>
+          <span id="tkBadge" class="badge b-flt">BTC</span>
+        </div>
+
+        <div class="srow3">
+          <div class="sfield">
+            <label>CAPITAL ($)</label>
+            <input id="inpEq" type="number" value="1000" min="100" step="100" oninput="onSizingInput()">
+          </div>
+          <div class="sfield">
+            <label>RISK / SCALE</label>
+            <select id="inpRisk" onchange="onSizingChange()">
+              <option value="0.5">50% Safe (1%)</option>
+              <option value="1.0" selected>100% AGG (2%)</option>
+              <option value="1.25">125% High (2.5%)</option>
+            </select>
+          </div>
+          <div class="sfield">
+            <label>LEV CAP</label>
+            <select id="inpLev" onchange="onSizingChange()">
+              <option value="2">2× Safe</option>
+              <option value="3.5" selected>3.5× Duo</option>
+              <option value="5">5× Max</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="plan-tog">
+          <button id="ptTrig" class="ptbtn on" onclick="setPlanMode('TRIGGER')">🎯 PRE-ORDER (AT TRIGGER)</button>
+          <button id="ptLive" class="ptbtn" onclick="setPlanMode('LIVE')">⚡ INSTANT (AT LIVE LTP)</button>
+        </div>
+
+        <div class="bplan">
+          <div class="bp-box">
+            <div id="tkEntLbl" class="bp-lbl">1. TRIGGER ENTRY</div>
+            <div id="tkEntry" class="bp-val cyn">--</div>
+            <div id="tkEntSub" class="bp-sub">--</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-lbl">2. HARD STOP-LOSS</div>
+            <div id="tkSl" class="bp-val red">--</div>
+            <div id="tkRisk" class="bp-sub">Risk: --</div>
+          </div>
+          <div class="bp-box">
+            <div id="tkTpLbl" class="bp-lbl">3. TARGET / ADD-ON</div>
+            <div id="tkTp" class="bp-val grn">--</div>
+            <div id="tkTpSub" class="bp-sub">--</div>
+          </div>
+          <div class="bp-box">
+            <div class="bp-lbl">4. QTY &amp; MARGIN</div>
+            <div id="tkNotional" class="bp-val amb">--</div>
+            <div id="tkMargin" class="bp-sub">Margin: --</div>
+          </div>
+        </div>
+        <div id="tkNote" style="font-size:9px;color:#94a3b8;margin-top:5px;line-height:1.35"></div>
+
+        <div id="simBox" class="pos-card">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:900">
+            <span id="simTitle">--</span>
+            <span id="simPnl">$0.00</span>
+          </div>
+          <div id="simSub" style="font-size:9.5px;color:#94a3b8;margin-top:3px;font-variant-numeric:tabular-nums">--</div>
+          <button class="abtn b-d" style="width:100%;margin-top:6px;padding:7px" onclick="closeSim('MANUAL')">⏹ CLOSE PAPER POSITION</button>
+        </div>
+
+        <div id="simBtns" class="btn-row">
+          <button class="abtn b-g" onclick="openSim(1)">🟢 PAPER LONG</button>
+          <button class="abtn b-r" onclick="openSim(-1)">🔴 PAPER SHORT</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:6px">
+          <button class="abtn b-c" style="grid-column:span 2;padding:8px" onclick="copyOrderTicket()">📋 COPY EXACT ORDER TICKET (ENTRY + SL + TP + QTY)</button>
+        </div>
+
+        <div style="font-size:9px;font-weight:800;color:#64748b;margin-top:7px">1-TAP LIVE EXECUTION ON YOUR BROKER:</div>
+        <div class="broker-row">
+          <a id="lkDelta" class="bk-btn" href="https://www.delta.exchange/app/futures/trade/BTC/BTCUSD" target="_blank">🇮🇳 Delta India</a>
+          <a id="lkCoinDcx" class="bk-btn" href="https://coindcx.com/futures/BTCUSDT" target="_blank">🇮🇳 CoinDCX</a>
+          <a id="lkBybit" class="bk-btn" href="https://www.bybit.com/trade/usdt/BTCUSDT" target="_blank">🌐 Bybit / Bin</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chdr">
+          <span id="trkTitle" class="ctitle">📊 CHRONOLOGICAL MULTI-ENGINE TRACKER</span>
+          <div style="display:flex;gap:3px">
+            <button class="tf-btn on" data-win="60" onclick="setWin(60)">60D</button>
+            <button class="tf-btn" data-win="120" onclick="setWin(120)">120D</button>
+            <button class="tf-btn" data-win="180" onclick="setWin(180)">180D</button>
+          </div>
+        </div>
+
+        <div class="mgrid" style="margin-top:0;margin-bottom:7px">
+          <div class="mbox">
+            <div class="mlbl">HTF DUO MTM (CHRONO)</div>
+            <div id="duoEq" class="mval">--</div>
+            <div id="duoSub" class="msub">SUB4H + SQZ1D • WR --</div>
+          </div>
+          <div class="mbox">
+            <div class="mlbl">TURTLE v4 MTM (CHRONO)</div>
+            <div id="turtEq" class="mval">--</div>
+            <div id="turtSub" class="msub">1D 20/10 • WR --</div>
+          </div>
+        </div>
+
+        <div style="font-size:9.5px;font-weight:900;color:#94a3b8;margin:4px 0">ACTIVE POSITIONS &amp; PENDING SIGNALS</div>
+        <div id="openBox" class="logbox" style="margin-bottom:7px"></div>
+
+        <div style="font-size:9.5px;font-weight:900;color:#94a3b8;margin:4px 0">RECENT CLOSED TRADES</div>
+        <div id="closedBox" class="logbox"></div>
+      </div>
+
+      <div class="card">
+        <div class="chdr" style="margin-bottom:4px">
+          <span class="ctitle">📝 MY MANUAL PAPER LOG</span>
+          <button class="tf-btn" onclick="clearSimLog()">Reset</button>
+        </div>
+        <div id="simLogBox" class="logbox" style="max-height:110px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disc">
+    100% Client-Side Render Static Desk (0 MB RAM • 0 Sleep • ₹0). Audited v4 Chronological Engine: HTF Duo AGG-100 (SUB 4H + SQZ 1D) &amp; American Turtle CTA v4 with Live Tick WebSockets and TradingView Charts. Educational analytics only.
+  </div>
+</div>
+<div id="toast" class="toast">Done!</div>
+
+<script>
+const BIG3 = ["BTCUSDT","ETHUSDT","SOLUSDT"];
+const ALT5 = ["XRPUSDT","DOGEUSDT","BNBUSDT","SUIUSDT","AVAXUSDT"];
+const TURTLE8 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT","LINKUSDT","SUIUSDT"];
+const ALL9 = ["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","BNBUSDT","SUIUSDT","AVAXUSDT","LINKUSDT"];
+const SHORT = {BTCUSDT:"BTC",ETHUSDT:"ETH",SOLUSDT:"SOL",XRPUSDT:"XRP",DOGEUSDT:"DOGE",BNBUSDT:"BNB",SUIUSDT:"SUI",AVAXUSDT:"AVAX",LINKUSDT:"LINK"};
+const USD_INR = 85.0;
+
+const DELTA_MAKER = 0.000236, DELTA_TAKER = 0.000590;
+const TURT_TAKER = 0.0005, TURT_FUND8H = 0.0001;
+const DAY_MS = 86400000, H4_MS = 14400000;
+const TF_MS = {"15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000};
+
+let venue = "bybit";
+let engineMode = "DUO";
+let planMode = "TRIGGER";
+let selCoin = "BTCUSDT";
+let chartTf = "4h";
+let winDays = 60;
+let showInr = true;
+let isBooted = false;
+
+let hist1d = {}, hist4h = {}, fund4h = {};
+let livePx = {}, prevPx = {};
+let duoState = null, turtState = null;
+let radarSub = {}, radarSqz = {}, turtInfo = {};
+
+let simPos = null, simLog = [];
+try{
+  simPos = JSON.parse(localStorage.getItem("rudra_v4_simpos") || "null");
+  simLog = JSON.parse(localStorage.getItem("rudra_v4_simlog") || "[]");
+}catch(e){}
+
+let tvChart = null, candleSeries = null, priceLines = [];
+let curBars = [], chartSym = "", chartLoadSeq = 0;
+
+let ws = null, pingTmr = null, reconTmr = null, watchTmr = null, sizeDebTmr = null, wsSeq = 0;
+let tickCount = 0, totalTicks = 0, lastSlowPaint = 0;
+let last4hBucket = Math.floor(Date.now() / H4_MS);
+
+function fmtPx(p, s){
+  if(!p || isNaN(p)) return "--";
+  const c = s || selCoin;
+  if(c === "XRPUSDT" || c === "DOGEUSDT") return p.toFixed(4);
+  if(c === "SUIUSDT") return p.toFixed(3);
+  if(c === "BTCUSDT" || c === "ETHUSDT") return p.toFixed(1);
+  return p.toFixed(2);
+}
+function fmtMoney(u){
+  const sg = u < 0 ? "-" : "", a = Math.abs(u);
+  if(showInr) return `${sg}$${a.toFixed(0)} (₹${Math.round(a*USD_INR).toLocaleString("en-IN")})`;
+  return `${sg}$${a.toFixed(2)}`;
+}
+function fmtPnl(u){
+  const sg = u >= 0 ? "+" : "-", a = Math.abs(u);
+  if(showInr) return `${sg}$${a.toFixed(1)} (${sg}₹${Math.round(a*USD_INR).toLocaleString("en-IN")})`;
+  return `${sg}$${a.toFixed(2)}`;
+}
+function fmtDate(t){ return new Date(t).toISOString().slice(0,10); }
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 2100);
+}
+function setWsBadge(cls, txt){
+  const el = document.getElementById("wsPill");
+  el.className = "ws-pill " + cls;
+  document.getElementById("wsTxt").textContent = txt;
+}
+function toggleCurr(){
+  showInr = !showInr;
+  const b = document.getElementById("btnCurr");
+  b.textContent = showInr ? "₹ INR + $" : "$ USD Only";
+  b.className = showInr ? "pill on" : "pill";
+  updateTicket(); renderTrackers(); updateSimLive(); renderSimLog();
+}
+
+function calcEma(vals, p){
+  const n = vals.length, out = new Array(n).fill(0);
+  if(n < p) return out;
+  const k = 2 / (p + 1);
+  let e = 0; for(let i=0;i<p;i++) e += vals[i]; e /= p; out[p-1] = e;
+  for(let i=p;i<n;i++){ e = vals[i] * k + e * (1 - k); out[i] = e; }
+  return out;
+}
+function calcSma(vals, p){
+  const n = vals.length, out = new Array(n).fill(null);
+  let sum = 0;
+  for(let i=0;i<n;i++){ sum += vals[i]; if(i>=p) sum -= vals[i-p]; if(i>=p-1) out[i] = sum / p; }
+  return out;
+}
+function calcAtrWilder(bars, p){
+  const n = bars.length, out = new Array(n).fill(0);
+  if(n <= p) return out;
+  const tr = new Array(n).fill(0);
+  for(let i=1;i<n;i++){
+    const h = bars[i].h, l = bars[i].l, pc = bars[i-1].c;
+    tr[i] = Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc));
+  }
+  let a = 0; for(let i=1;i<=p;i++) a += tr[i]; a /= p; out[p] = a;
+  for(let i=p+1;i<n;i++){ a = (a * (p - 1) + tr[i]) / p; out[i] = a; }
+  return out;
+}
+function rollingZ(vals, idx, w){
+  if(idx < w) return 0;
+  let sum = 0;
+  for(let k=idx-w;k<idx;k++) sum += vals[k];
+  const m = sum / w;
+  let v = 0;
+  for(let k=idx-w;k<idx;k++) v += (vals[k] - m) * (vals[k] - m);
+  const sd = Math.sqrt(Math.max(0, v / w));
+  return sd > 1e-9 ? (vals[idx] - m) / sd : 0;
+}
+function alignFundTo4h(bars4h, fList){
+  if(!fList || fList.length < 30) return {arr: new Array(bars4h.length).fill(0), ok: false};
+  const out = [];
+  let fi = 0, last = fList[0].r;
+  for(const b of bars4h){
+    while(fi < fList.length && fList[fi].t <= b.t){ last = fList[fi].r; fi++; }
+    out.push(last);
+  }
+  return {arr: out, ok: true};
+}
+
+function tfToBybit(tf){ return tf === "15m" ? "15" : (tf === "1h" ? "60" : (tf === "4h" ? "240" : "D")); }
+
+async function fetchKlinesSingle(v, sym, tf, limit){
+  if(v === "bybit"){
+    const j = await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=${tfToBybit(tf)}&limit=${limit}`).then(r=>r.json());
+    const lst = ((j && j.result && j.result.list) || []).slice().reverse();
+    if(lst.length < 30) throw new Error("bybit short");
+    return lst.map(x => ({t:Number(x[0]), o:Number(x[1]), h:Number(x[2]), l:Number(x[3]), c:Number(x[4])}));
+  }else{
+    const rows = await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${tf}&limit=${limit}`).then(r=>r.json());
+    if(!Array.isArray(rows) || rows.length < 30) throw new Error("binance short");
+    return rows.map(x => ({t:Number(x[0]), o:Number(x[1]), h:Number(x[2]), l:Number(x[3]), c:Number(x[4])}));
+  }
+}
+
+async function fetchKlinesSafe(sym, tf, limit){
+  try{ return await fetchKlinesSingle(venue, sym, tf, limit); }
+  catch(e){
+    const alt = venue === "bybit" ? "binance" : "bybit";
+    return await fetchKlinesSingle(alt, sym, tf, limit);
+  }
+}
+
+async function fetchFundingHist(sym){
+  try{
+    const rows = await fetch(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${sym}&limit=600`).then(r=>r.json());
+    if(Array.isArray(rows) && rows.length > 30){
+      return rows.map(x => ({t:Number(x.fundingTime), r:Number(x.fundingRate)})).sort((a,b)=>a.t-b.t);
+    }
+  }catch(e){}
+  try{
+    const j = await fetch(`https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${sym}&limit=200`).then(r=>r.json());
+    const lst = ((j && j.result && j.result.list) || []);
+    if(lst.length > 30){
+      return lst.map(x => ({t:Number(x.fundingRateTimestamp), r:Number(x.fundingRate)})).sort((a,b)=>a.t-b.t);
+    }
+  }catch(e){}
+  return [];
+}
+
+function runHtfDuoEngine(days){
+  const startEq = Math.max(100, Number(document.getElementById("inpEq").value) || 1000);
+  const scale = Number(document.getElementById("inpRisk").value) || 1.0;
+  const levCap = Number(document.getElementById("inpLev").value) || 3.5;
+  const cutoffTs = Date.now() - days * DAY_MS;
+
+  const regMap = {};
+  for(const s of BIG3){
+    const b1 = hist1d[s] || [];
+    const cl = b1.map(x => x.c);
+    const e20 = calcEma(cl, 20), e50 = calcEma(cl, 50);
+    const arr = [];
+    for(let i=0;i<b1.length;i++){
+      let rg = "CHOP";
+      if(e50[i] > 0){
+        if(cl[i] > e50[i] && e20[i] > e50[i]) rg = "BULL";
+        else if(cl[i] < e50[i] && e20[i] < e50[i]) rg = "BEAR";
+      }
+      arr.push({t: b1[i].t + DAY_MS, reg: rg});
+    }
+    regMap[s] = arr;
+  }
+  function getRegAt(s, ts){
+    const arr = regMap[s] || [];
+    let rg = "CHOP";
+    for(let i=0;i<arr.length;i++){ if(arr[i].t <= ts) rg = arr[i].reg; else break; }
+    return rg;
+  }
+
+  const subPre = {}, sqzPre = {}, events = [];
+
+  for(const s of BIG3){
+    const c4s = hist4h[s] || [];
+    if(c4s.length < 135) continue;
+    const atr4 = calcAtrWilder(c4s, 14);
+    const fObj = alignFundTo4h(c4s, fund4h[s]);
+    subPre[s] = {c4s, atr4, fArr: fObj.arr, fOk: fObj.ok};
+
+    const n = c4s.length;
+    let liveHi24 = -Infinity, liveLo24 = Infinity;
+    for(let k=n-24;k<n;k++){ if(c4s[k].h > liveHi24) liveHi24 = c4s[k].h; if(c4s[k].l < liveLo24) liveLo24 = c4s[k].l; }
+    const lastCloseTs = c4s[n-1].t + H4_MS;
+    radarSub[s] = {
+      reg: getRegAt(s, lastCloseTs),
+      btcReg: getRegAt("BTCUSDT", lastCloseTs),
+      fz: fObj.ok ? rollingZ(fObj.arr, n-1, 120) : null,
+      hi24: liveHi24, lo24: liveLo24, a4: atr4[n-1]
+    };
+
+    for(let i=125; i<n; i++){
+      if(c4s[i].t >= cutoffTs && atr4[i] > 0){
+        events.push({closeTs: c4s[i].t + H4_MS, kind: "SUB4H", sym: s, i});
+      }
+    }
+  }
+
+  for(const s of ALT5){
+    const bs = hist1d[s] || [];
+    if(bs.length < 75) continue;
+    const cl = bs.map(x => x.c);
+    const a10s = calcAtrWilder(bs, 10), a14s = calcAtrWilder(bs, 14), a30s = calcAtrWilder(bs, 30);
+    const e50s = calcEma(cl, 50);
+    sqzPre[s] = {bs, a10s, a14s, a30s, e50s};
+
+    const n = bs.length;
+    let liveHi10 = -Infinity, liveLo10 = Infinity;
+    for(let k=n-10;k<n;k++){ if(bs[k].h > liveHi10) liveHi10 = bs[k].h; if(bs[k].l < liveLo10) liveLo10 = bs[k].l; }
+    const a10 = a10s[n-1], a14 = a14s[n-1], a30 = a30s[n-1], e50 = e50s[n-1];
+    const curRat = a30 > 0 ? (a10 / a30) : 1;
+    const hr = [];
+    for(let k=Math.max(30, n-60); k<n; k++){ if(a30s[k]>0 && a10s[k]>0) hr.push(a10s[k]/a30s[k]); }
+    const pct = hr.filter(x => x <= curRat).length / Math.max(hr.length, 1);
+    radarSqz[s] = {
+      bias: bs[n-1].c > e50 ? "BULL" : "BEAR",
+      sqz: (curRat <= 0.96 || pct <= 0.45),
+      rat: curRat, hi10: liveHi10, lo10: liveLo10, a14, e50
+    };
+
+    for(let i=65; i<n; i++){
+      if(bs[i].t >= cutoffTs && a10s[i] > 0 && a14s[i] > 0 && a30s[i] > 0 && e50s[i] > 0){
+        events.push({closeTs: bs[i].t + DAY_MS, kind: "SQZ1D", sym: s, i});
+      }
+    }
+  }
+
+  events.sort((a,b) => (a.closeTs - b.closeTs) || (a.kind < b.kind ? -1 : 1));
+
+  const st = {startEq, equity: startEq, sub_pos: {}, sqz_pos: {}, trades: []};
+
+  for(const ev of events){
+    const s = ev.sym, i = ev.i;
+    if(ev.kind === "SUB4H"){
+      const {c4s, atr4, fArr, fOk} = subPre[s];
+      const c4 = c4s[i], a4 = atr4[i];
+      const pos = st.sub_pos[s] || null;
+      if(pos){
+        let hit = null, ex = null;
+        if(pos.side === 1){
+          if(c4.l <= pos.sl){ hit = "SL"; ex = Math.min(c4.o, pos.sl); }
+          else{ pos.pk = Math.max(pos.pk, c4.h); pos.sl = Math.max(pos.sl, pos.pk - 3.0 * a4); }
+        }else{
+          if(c4.h >= pos.sl){ hit = "SL"; ex = Math.max(c4.o, pos.sl); }
+          else{ pos.pk = Math.min(pos.pk, c4.l); pos.sl = Math.min(pos.sl, pos.pk + 3.0 * a4); }
+        }
+        if(hit){
+          const raw = pos.side * (ex - pos.entry) / pos.entry;
+          const pnl = pos.notional * (raw - 2 * DELTA_TAKER);
+          st.equity = Math.max(10, st.equity + pnl);
+          st.trades.push({ts: c4.t, date: fmtDate(c4.t), eng: "SUB4H", coin: s, side: pos.side, entry: pos.entry, exit: ex, reason: hit, usd: pnl, pct: (raw - 2*DELTA_TAKER)*100});
+          delete st.sub_pos[s];
+          continue;
+        }
+        if(pos.adds < 2){
+          const step = pos.adds + 1;
+          const trig = pos.side === 1
+            ? (c4.c >= pos.e0 + 1.10 * step * pos.rk && c4.c > c4.o)
+            : (c4.c <= pos.e0 - 1.10 * step * pos.rk && c4.c < c4.o);
+          if(trig){
+            const addNot = pos.baseNot * 0.80;
+            const oldQ = pos.notional / pos.entry, addQ = addNot / c4.c;
+            pos.notional += addNot;
+            pos.entry = pos.notional / (oldQ + addQ);
+            pos.adds = step;
+            const be = pos.e0 * (pos.side === 1 ? 1.0015 : 0.9985);
+            pos.sl = pos.side === 1 ? Math.max(pos.sl, be) : Math.min(pos.sl, be);
+          }
+        }
+      }else{
+        const rd = getRegAt(s, ev.closeTs);
+        const btcReg = getRegAt("BTCUSDT", ev.closeTs);
+        const fz = fOk ? rollingZ(fArr, i, 120) : 0;
+        let hi24 = -Infinity, lo24 = Infinity;
+        for(let k=i-24;k<i;k++){ if(c4s[k].h > hi24) hi24 = c4s[k].h; if(c4s[k].l < lo24) lo24 = c4s[k].l; }
+        let side = 0;
+        if(rd === "BULL" && btcReg === "BULL" && fz <= 0.50 && c4.c > hi24 && c4.c > c4.o) side = 1;
+        else if(rd === "BEAR" && btcReg === "BEAR" && fz >= -0.50 && c4.c < lo24 && c4.c < c4.o) side = -1;
+        if(side){
+          const e = c4.c, rk = 2.8 * a4;
+          const sl = e - side * rk;
+          const lev = Math.min(2.0 / Math.max((rk / e) * 100, 1.5), Math.min(3.5, levCap)) * 0.75 * scale;
+          const notional = st.equity * lev;
+          st.sub_pos[s] = {side, entry: e, e0: e, sl, rk, pk: side===1?c4.h:c4.l, a4, notional, baseNot: notional, adds: 0};
+        }
+      }
+    }else{
+      const {bs, a10s, a14s, a30s, e50s} = sqzPre[s];
+      const cb = bs[i], a10 = a10s[i], a14 = a14s[i], a30 = a30s[i], e50 = e50s[i];
+      const pos = st.sqz_pos[s] || null;
+      if(pos){
+        pos.days++;
+        let hit = null, ex = null;
+        if(pos.side === 1){
+          if(cb.l <= pos.sl){ hit = "SL"; ex = Math.min(cb.o, pos.sl); }
+          else if(cb.h >= pos.tp){ hit = "TP"; ex = Math.max(cb.o, pos.tp); }
+        }else{
+          if(cb.h >= pos.sl){ hit = "SL"; ex = Math.max(cb.o, pos.sl); }
+          else if(cb.l <= pos.tp){ hit = "TP"; ex = Math.min(cb.o, pos.tp); }
+        }
+        if(!hit && pos.days >= 20){ hit = "TIME"; ex = cb.c; }
+        if(hit){
+          const raw = pos.side * (ex - pos.entry) / pos.entry;
+          const fee = DELTA_TAKER + (hit === "TP" ? DELTA_MAKER : DELTA_TAKER);
+          const pnl = pos.notional * (raw - fee);
+          st.equity = Math.max(10, st.equity + pnl);
+          st.trades.push({ts: cb.t, date: fmtDate(cb.t), eng: "SQZ1D", coin: s, side: pos.side, entry: pos.entry, exit: ex, reason: hit, usd: pnl, pct: (raw - fee)*100});
+          delete st.sqz_pos[s];
+        }
+      }else{
+        if(Object.keys(st.sqz_pos).length >= 3) continue;
+        const curRat = a10 / a30;
+        const hr = [];
+        for(let k=Math.max(30, i-59); k<=i; k++){ if(a30s[k]>0 && a10s[k]>0) hr.push(a10s[k]/a30s[k]); }
+        const pct = hr.filter(x => x <= curRat).length / Math.max(hr.length, 1);
+        const sqzOk = (curRat <= 0.96 || pct <= 0.45);
+        if(!sqzOk || Math.abs(cb.c - cb.o) > 2.2 * a14) continue;
+        let hi10 = -Infinity, lo10 = Infinity;
+        for(let k=i-10;k<i;k++){ if(bs[k].h > hi10) hi10 = bs[k].h; if(bs[k].l < lo10) lo10 = bs[k].l; }
+        let side = 0;
+        if(cb.c > hi10 && cb.c > e50) side = 1;
+        else if(cb.c < lo10 && cb.c < e50) side = -1;
+        if(side){
+          const e = cb.c, rk = 1.6 * a14;
+          const sl = e - side * rk;
+          const tp = e + side * 2.2 * rk;
+          const w = Math.min(2.0 / Math.max((rk / e) * 100, 1.5), 0.80) * scale;
+          st.sqz_pos[s] = {side, entry: e, sl, tp, rk, notional: st.equity * w, days: 0};
+        }
+      }
+    }
+  }
+
+  st.trades.sort((a,b) => b.ts - a.ts);
+  return st;
+}
+
+function runTurtleEngine(days){
+  const btc = hist1d["BTCUSDT"] || [];
+  if(btc.length < 220) return null;
+  const startEq = Math.max(100, Number(document.getElementById("inpEq").value) || 1000);
+  const scale = Number(document.getElementById("inpRisk").value) || 1.0;
+  const levCap = Number(document.getElementById("inpLev").value) || 3.5;
+  const riskFrac = 0.015 * scale;
+
+  const sma200 = calcSma(btc.map(x=>x.c), 200);
+  const regMap = {};
+  for(let i=199;i<btc.length;i++) regMap[btc[i].t] = btc[i].c > sma200[i] ? 1 : -1;
+
+  const atr20 = {}, idx = {};
+  TURTLE8.forEach(s => {
+    const b = hist1d[s] || [];
+    atr20[s] = calcAtrWilder(b, 20);
+    const m = {}; b.forEach((x,i) => { m[x.t] = i; }); idx[s] = m;
+  });
+
+  const allTSet = new Set();
+  TURTLE8.forEach(s => (hist1d[s] || []).forEach(b => allTSet.add(b.t)));
+  const allT = Array.from(allTSet).sort((a,b)=>a-b);
+  const startIdx = Math.max(200, allT.length - days);
+
+  const st = {startEq, equity: startEq, positions: {}, pending: {}, cool: {}, trades: [], regNow: regMap[btc[btc.length-1].t] || 1, sma200Now: sma200[btc.length-1]};
+
+  for(let k=startIdx; k<allT.length; k++){
+    const t = allT[k];
+    for(const s of TURTLE8){
+      const i = idx[s][t];
+      if(i === undefined) continue;
+      const bars = hist1d[s], aS = atr20[s], b = bars[i];
+      const pend = st.pending[s] || null;
+      delete st.pending[s];
+
+      if(pend && pend.action === "ENTRY" && !st.positions[s] && Object.keys(st.positions).length < 5){
+        const sl = b.o - pend.side * 2.0 * pend.atr;
+        const size = Math.min(riskFrac / (Math.abs(b.o - sl) / b.o), levCap / 3);
+        st.positions[s] = {side: pend.side, entry: b.o, sl, size, entry_t: t, eq: st.equity};
+      }
+      if(st.positions[s] && pend && pend.action === "EXIT"){
+        const p = st.positions[s]; delete st.positions[s];
+        const hrs = ((t - p.entry_t)/DAY_MS)*24 + 24;
+        const net = p.side*(b.o - p.entry)/p.entry - (2*TURT_TAKER + TURT_FUND8H*hrs/8);
+        const usd = p.eq * p.size * net;
+        st.equity = Math.max(10, st.equity + usd); st.cool[s] = t;
+        st.trades.push({ts: t, date: fmtDate(t), eng: "TURTLE", coin: s, side: p.side, entry: p.entry, exit: b.o, reason: "CH", usd, pct: net*100});
+      }else if(st.positions[s]){
+        const p = st.positions[s];
+        let hit = null;
+        if(p.side===1){ if(b.o<=p.sl) hit=[b.o,"SL"]; else if(b.l<=p.sl) hit=[p.sl,"SL"]; }
+        else{ if(b.o>=p.sl) hit=[b.o,"SL"]; else if(b.h>=p.sl) hit=[p.sl,"SL"]; }
+        if(hit){
+          delete st.positions[s];
+          const hrs = ((t - p.entry_t)/DAY_MS)*24 + 24;
+          const net = p.side*(hit[0] - p.entry)/p.entry - (2*TURT_TAKER + TURT_FUND8H*hrs/8);
+          const usd = p.eq * p.size * net;
+          st.equity = Math.max(10, st.equity + usd); st.cool[s] = t;
+          st.trades.push({ts: t, date: fmtDate(t), eng: "TURTLE", coin: s, side: p.side, entry: p.entry, exit: hit[0], reason: "SL", usd, pct: net*100});
+        }else if(i >= 10){
+          let lo=Infinity, hi=-Infinity;
+          for(let j=i-10;j<i;j++){ if(bars[j].l<lo) lo=bars[j].l; if(bars[j].h>hi) hi=bars[j].h; }
+          if((p.side===1 && b.c<lo) || (p.side===-1 && b.c>hi)) st.pending[s] = {action:"EXIT"};
+        }
+      }
+      if(!st.positions[s] && !st.pending[s] && i >= 20 && aS[i] > 0 && t > (st.cool[s] || -1)){
+        let hi=-Infinity, lo=Infinity;
+        for(let j=i-20;j<i;j++){ if(bars[j].h>hi) hi=bars[j].h; if(bars[j].l<lo) lo=bars[j].l; }
+        const side = b.c > hi ? 1 : (b.c < lo ? -1 : 0);
+        if(side && regMap[t] === side) st.pending[s] = {action:"ENTRY", side, atr: aS[i]};
+      }
+    }
+  }
+
+  ALL9.forEach(s => {
+    const b = hist1d[s] || [];
+    if(b.length < 25) return;
+    const n = b.length;
+    let hi20=-Infinity, lo20=Infinity, hi10=-Infinity, lo10=Infinity;
+    for(let j=n-20;j<n;j++){ if(b[j].h>hi20) hi20=b[j].h; if(b[j].l<lo20) lo20=b[j].l; }
+    for(let j=n-10;j<n;j++){ if(b[j].h>hi10) hi10=b[j].h; if(b[j].l<lo10) lo10=b[j].l; }
+    const a20 = (atr20[s] || calcAtrWilder(b, 20))[n-1] || 0;
+    turtInfo[s] = {hi20, lo20, hi10, lo10, a20, reg: st.regNow, pos: st.positions[s] || null, pend: st.pending[s] || null};
+  });
+
+  st.trades.sort((a,b) => b.ts - a.ts);
+  return st;
+}
+
+function getCoinSummary(s){
+  const ltp = livePx[s] || (hist1d[s] && hist1d[s].length ? hist1d[s][hist1d[s].length-1].c : 0);
+  const subP = duoState && duoState.sub_pos[s] ? duoState.sub_pos[s] : null;
+  const sqzP = duoState && duoState.sqz_pos[s] ? duoState.sqz_pos[s] : null;
+  const duoP = subP || sqzP;
+  const tu = turtInfo[s] || null;
+  const tuP = tu ? tu.pos : null;
+
+  const duoSide = duoP ? duoP.side : 0;
+  const turtSide = tuP ? tuP.side : 0;
+  let sync = null;
+  if(duoSide !== 0 && turtSide !== 0) sync = (duoSide === turtSide) ? "CONF" : "CLASH";
+
+  const isBig3 = BIG3.includes(s), isAlt5 = ALT5.includes(s);
+  let duoLbl = "FLAT", duoCls = "b-flt";
+  if(subP){ duoLbl = subP.side===1?"SUB LONG":"SUB SHORT"; duoCls = subP.side===1?"b-long":"b-short"; }
+  else if(sqzP){ duoLbl = sqzP.side===1?"SQZ LONG":"SQZ SHORT"; duoCls = sqzP.side===1?"b-long":"b-short"; }
+  else if(isBig3 && radarSub[s]){
+    const r = radarSub[s], fzOkL = (r.fz === null || r.fz <= 0.5), fzOkS = (r.fz === null || r.fz >= -0.5);
+    if(r.reg==="BULL" && r.btcReg==="BULL" && fzOkL && ltp>0 && (r.hi24-ltp)/ltp<=0.025){ duoLbl="ARM 4H L"; duoCls="b-arm"; }
+    else if(r.reg==="BEAR" && r.btcReg==="BEAR" && fzOkS && ltp>0 && (ltp-r.lo24)/ltp<=0.025){ duoLbl="ARM 4H S"; duoCls="b-arm"; }
+  }else if(isAlt5 && radarSqz[s] && radarSqz[s].sqz){
+    duoLbl = radarSqz[s].bias==="BULL" ? "SQZ BULL" : "SQZ BEAR";
+    duoCls = "b-sqz";
+  }else if(!isBig3 && !isAlt5){
+    duoLbl = "CTA ONLY";
+  }
+
+  let turtLbl = "FLAT", turtCls = "b-flt";
+  if(tuP){ turtLbl = tuP.side===1?"CTA LONG":"CTA SHORT"; turtCls = tuP.side===1?"b-long":"b-short"; }
+  else if(tu && tu.pend && tu.pend.action==="ENTRY"){ turtLbl = tu.pend.side===1?"PEND L":"PEND S"; turtCls="b-arm"; }
+  else if(!TURTLE8.includes(s)){ turtLbl = "DUO ONLY"; }
+
+  return {ltp, duoP, subP, sqzP, tuP, tu, sync, duoLbl, duoCls, turtLbl, turtCls, isBig3, isAlt5};
+}
+
+function initTvChart(){
+  const el = document.getElementById("tvChart");
+  if(!window.LightweightCharts || tvChart) return;
+  tvChart = LightweightCharts.createChart(el, {
+    layout: { background: { color: "#050911" }, textColor: "#94a3b8", fontSize: 10 },
+    grid: { vertLines: { color: "#0f172a" }, horzLines: { color: "#0f172a" } },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { borderColor: "#1e293b" },
+    timeScale: { borderColor: "#1e293b", timeVisible: true, secondsVisible: false },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true },
+    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+  });
+  candleSeries = tvChart.addCandlestickSeries({
+    upColor: "#22c55e", downColor: "#ef4444",
+    borderUpColor: "#22c55e", borderDownColor: "#ef4444",
+    wickUpColor: "#22c55e", wickDownColor: "#ef4444",
+  });
+  window.addEventListener("resize", () => {
+    if(tvChart) tvChart.applyOptions({ width: el.clientWidth, height: el.clientHeight });
+  });
+}
+
+function clearPriceLines(){
+  if(!candleSeries) return;
+  priceLines.forEach(pl => { try{ candleSeries.removePriceLine(pl); }catch(e){} });
+  priceLines = [];
+}
+
+function drawEngineLevels(){
+  if(!candleSeries || chartSym !== selCoin) return;
+  clearPriceLines();
+  const cs = getCoinSummary(selCoin);
+  const addL = (price, color, title, style) => {
+    if(!price || isNaN(price) || price <= 0) return;
+    priceLines.push(candleSeries.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title }));
+  };
+
+  const leg = [];
+  if(engineMode !== "TURTLE"){
+    if(cs.isBig3 && radarSub[selCoin]){
+      const r = radarSub[selCoin];
+      addL(r.hi24, "#4ade80", "4H HI24", LightweightCharts.LineStyle.Dashed);
+      addL(r.lo24, "#f87171", "4H LO24", LightweightCharts.LineStyle.Dashed);
+      leg.push(`<span style="color:#4ade80">┄ 4H Hi24</span>`, `<span style="color:#f87171">┄ 4H Lo24</span>`);
+      if(cs.subP){
+        addL(cs.subP.sl, "#38bdf8", "SUB SL", LightweightCharts.LineStyle.Solid);
+        leg.push(`<span style="color:#38bdf8">━ SUB SL</span>`);
+        if(cs.subP.adds < 2){
+          const nxt = cs.subP.e0 + cs.subP.side * 1.10 * (cs.subP.adds + 1) * cs.subP.rk;
+          addL(nxt, "#c084fc", `PYR L${cs.subP.adds+2}`, LightweightCharts.LineStyle.Dotted);
+          leg.push(`<span style="color:#c084fc">┄ PYR Add</span>`);
+        }
+      }
+    }else if(cs.isAlt5 && radarSqz[selCoin]){
+      const r = radarSqz[selCoin];
+      addL(r.hi10, "#4ade80", "SQZ HI10", LightweightCharts.LineStyle.Dashed);
+      addL(r.lo10, "#f87171", "SQZ LO10", LightweightCharts.LineStyle.Dashed);
+      addL(r.e50, "#c084fc", "1D EMA50", LightweightCharts.LineStyle.Dotted);
+      leg.push(`<span style="color:#4ade80">┄ 10D Hi</span>`, `<span style="color:#f87171">┄ 10D Lo</span>`, `<span style="color:#c084fc">┄ EMA50</span>`);
+      if(cs.sqzP){
+        addL(cs.sqzP.sl, "#f59e0b", "SQZ SL", LightweightCharts.LineStyle.Solid);
+        addL(cs.sqzP.tp, "#22c55e", "2.2R TP", LightweightCharts.LineStyle.Solid);
+        leg.push(`<span style="color:#22c55e">━ 2.2R TP</span>`);
+      }
+    }
+  }
+  if((engineMode !== "DUO" || (!cs.isBig3 && !cs.isAlt5)) && cs.tu){
+    addL(cs.tu.hi20, "#22c55e", "20D HI", LightweightCharts.LineStyle.Dashed);
+    addL(cs.tu.lo20, "#ef4444", "20D LO", LightweightCharts.LineStyle.Dashed);
+    addL(cs.tu.reg===1?cs.tu.lo10:cs.tu.hi10, "#fbbf24", "10D EXIT", LightweightCharts.LineStyle.Dotted);
+    leg.push(`<span style="color:#22c55e">┄ 20D Hi/Lo</span>`, `<span style="color:#fbbf24">┄ 10D Exit</span>`);
+    if(cs.tuP) addL(cs.tuP.sl, "#38bdf8", "CTA SL", LightweightCharts.LineStyle.Solid);
+  }
+  if(simPos && simPos.sym === selCoin){
+    addL(simPos.sl, "#f59e0b", "SIM SL", LightweightCharts.LineStyle.Solid);
+    if(simPos.tp) addL(simPos.tp, "#22c55e", "SIM TP", LightweightCharts.LineStyle.Solid);
+  }
+  document.getElementById("tvLeg").innerHTML = leg.join("") || `<span class="mut">Live Price Action</span>`;
+}
+
+async function loadChartSeries(){
+  initTvChart();
+  if(!candleSeries) return;
+  const mySeq = ++chartLoadSeq;
+  const reqSym = selCoin, reqTf = chartTf;
+  curBars = [];
+  chartSym = "";
+  clearPriceLines();
+  try{ candleSeries.setData([]); }catch(e){}
+
+  let bars = null;
+  try{ bars = await fetchKlinesSafe(reqSym, reqTf, 180); }catch(e){}
+  if(!bars || mySeq !== chartLoadSeq || reqSym !== selCoin || reqTf !== chartTf) return;
+
+  curBars = bars;
+  chartSym = reqSym;
+  const prec = (reqSym==="XRPUSDT"||reqSym==="DOGEUSDT") ? 4 : (reqSym==="SUIUSDT" ? 3 : ((reqSym==="BTCUSDT"||reqSym==="ETHUSDT") ? 1 : 2));
+  candleSeries.applyOptions({ priceFormat: { type: "price", precision: prec, minMove: Math.pow(10, -prec) } });
+  candleSeries.setData(bars.map(b => ({ time: Math.floor(b.t / 1000), open: b.o, high: b.h, low: b.l, close: b.c })));
+  drawEngineLevels();
+  tvChart.priceScale("right").applyOptions({ autoScale: true });
+  tvChart.timeScale().fitContent();
+}
+
+function renderHero(){
+  const btcPx = livePx["BTCUSDT"] || 0;
+  const duoReg = radarSub["BTCUSDT"] ? radarSub["BTCUSDT"].btcReg : "--";
+  const turtBull = turtState ? (turtState.regNow === 1) : true;
+  const turtReg = turtBull ? "BULL" : "BEAR";
+
+  const hb = document.getElementById("heroBar");
+  const rt = document.getElementById("regTitle");
+  if(duoReg === "BULL" && turtReg === "BULL"){
+    hb.className = "hero bull";
+    rt.textContent = "🟢 FULL BULL ALIGNMENT — HTF DUO + TURTLE LONGS ACTIVE";
+    rt.className = "hero-t grn";
+  }else if(duoReg === "BEAR" && turtReg === "BEAR"){
+    hb.className = "hero bear";
+    rt.textContent = "🔴 FULL BEAR ALIGNMENT — HTF DUO + TURTLE SHORTS ACTIVE";
+    rt.className = "hero-t red";
+  }else{
+    hb.className = "hero mix";
+    rt.textContent = `🟡 SPLIT REGIME — HTF DUO: ${duoReg} | TURTLE 200D: ${turtReg}`;
+    rt.className = "hero-t amb";
+  }
+  document.getElementById("regBtc").textContent = "$" + fmtPx(btcPx, "BTCUSDT");
+  const rdEl = document.getElementById("regDuo");
+  rdEl.textContent = duoReg; rdEl.className = duoReg==="BULL"?"grn":(duoReg==="BEAR"?"red":"amb");
+  const rtEl = document.getElementById("regTurt");
+  rtEl.textContent = turtReg; rtEl.className = turtBull ? "grn" : "red";
+}
+
+function renderCoinStrip(){
+  document.getElementById("coinStrip").innerHTML = ALL9.map(s => {
+    const cs = getCoinSummary(s);
+    const sel = s === selCoin ? " sel" : "";
+    const tag1 = (engineMode === "TURTLE" || (!cs.isBig3 && !cs.isAlt5))
+      ? `<span class="badge ${cs.turtCls}">${cs.turtLbl}</span>`
+      : `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
+    const tag2 = cs.sync === "CONF"
+      ? `<span class="badge b-conf">A+ SYNC</span>`
+      : (cs.sync === "CLASH" ? `<span class="badge b-clash">CLASH</span>` : "");
+    const role = cs.isBig3 ? "4H" : (cs.isAlt5 ? "SQZ" : "CTA");
+    return `<div id="card_${s}" class="cbox${sel}" onclick="selectCoin('${s}')">`+
+      `<div class="cb-top"><span>${SHORT[s]}</span><span class="mut" style="font-size:8px">${role}</span></div>`+
+      `<div id="px_${s}" class="cb-px">${fmtPx(cs.ltp, s)}</div>`+
+      `<div class="cb-tags">${tag1}${tag2}</div>`+
+      `</div>`;
+  }).join("");
+}
+
+function renderRadarTable(){
+  const rows = [];
+  for(const s of ALL9){
+    const cs = getCoinSummary(s);
+    const sel = s === selCoin ? "rrow sel" : "rrow";
+    if(BIG3.includes(s)){
+      const r = radarSub[s] || {reg:"--",btcReg:"--",fz:null,hi24:0,lo24:0};
+      const rc = r.reg==="BULL"?"grn":(r.reg==="BEAR"?"red":"mut");
+      const fzTxt = r.fz === null ? `<span class="amb">FZ N/A</span>` : `FZ ${r.fz>=0?'+':''}${r.fz.toFixed(2)}`;
+      const fzOkL = (r.fz === null || r.fz <= 0.5), fzOkS = (r.fz === null || r.fz >= -0.5);
+      let trig = `<span class="mut">WAIT (${r.reg}/${r.btcReg})</span>`;
+      if(cs.subP) trig = `<span class="badge ${cs.subP.side===1?'b-long':'b-short'}">IN ${cs.subP.side===1?'LONG':'SHORT'} L${cs.subP.adds+1}/3</span>`;
+      else if(r.reg==="BULL" && r.btcReg==="BULL" && fzOkL && r.hi24>0 && cs.ltp>0) trig = `<span class="grn">&gt;${fmtPx(r.hi24,s)} (${((r.hi24-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>`;
+      else if(r.reg==="BEAR" && r.btcReg==="BEAR" && fzOkS && r.lo24>0 && cs.ltp>0) trig = `<span class="red">&lt;${fmtPx(r.lo24,s)} (${((r.lo24-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>`;
+      rows.push(`<tr class="${sel}" onclick="selectCoin('${s}')">`+
+        `<td><b>${SHORT[s]}</b></td><td><span class="badge b-arm">SUB 4H</span></td>`+
+        `<td id="rpx_${s}" style="font-weight:900">${fmtPx(cs.ltp,s)}</td>`+
+        `<td class="${rc}" style="font-weight:800">1D:${r.reg}</td>`+
+        `<td>${fzTxt}</td><td>${trig}</td>`+
+        `<td><span class="badge ${cs.turtCls}">${cs.turtLbl}</span></td></tr>`);
+    }else if(ALT5.includes(s)){
+      const r = radarSqz[s] || {bias:"--",sqz:false,rat:0,hi10:0,lo10:0};
+      const bc = r.bias==="BULL"?"grn":(r.bias==="BEAR"?"red":"mut");
+      let trig = (r.sqz && cs.ltp>0)
+        ? (r.bias==="BULL" ? `<span class="grn">&gt;${fmtPx(r.hi10,s)} (${((r.hi10-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>` : `<span class="red">&lt;${fmtPx(r.lo10,s)} (${((r.lo10-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>`)
+        : `<span class="mut">WIDE (${r.rat.toFixed(2)}x)</span>`;
+      if(cs.sqzP) trig = `<span class="badge ${cs.sqzP.side===1?'b-long':'b-short'}">IN ${cs.sqzP.side===1?'LONG':'SHORT'} ${cs.sqzP.days}d</span>`;
+      rows.push(`<tr class="${sel}" onclick="selectCoin('${s}')">`+
+        `<td><b>${SHORT[s]}</b></td><td><span class="badge b-sqz">SQZ 1D</span></td>`+
+        `<td id="rpx_${s}" style="font-weight:900">${fmtPx(cs.ltp,s)}</td>`+
+        `<td><span class="${bc}" style="font-weight:800">${r.bias}</span> • ${r.sqz?'<span class="cyn">SQZ</span>':'<span class="mut">WIDE</span>'}</td>`+
+        `<td>ATR ${r.rat.toFixed(2)}x</td><td>${trig}</td>`+
+        `<td><span class="badge ${cs.turtCls}">${cs.turtLbl}</span></td></tr>`);
+    }else{
+      const tu = cs.tu;
+      const trig = (tu && cs.ltp>0)
+        ? (tu.reg===1 ? `<span class="grn">&gt;${fmtPx(tu.hi20,s)} (${((tu.hi20-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>` : `<span class="red">&lt;${fmtPx(tu.lo20,s)} (${((tu.lo20-cs.ltp)/cs.ltp*100).toFixed(1)}%)</span>`)
+        : `<span class="mut">--</span>`;
+      rows.push(`<tr class="${sel}" onclick="selectCoin('${s}')">`+
+        `<td><b>${SHORT[s]}</b></td><td><span class="badge b-flt">CTA 1D</span></td>`+
+        `<td id="rpx_${s}" style="font-weight:900">${fmtPx(cs.ltp,s)}</td>`+
+        `<td class="${tu&&tu.reg===1?'grn':'red'}" style="font-weight:800">200D:${tu&&tu.reg===1?'BULL':'BEAR'}</td>`+
+        `<td>ATR ${tu&&cs.ltp>0?(tu.a20/cs.ltp*100).toFixed(1):'--'}%</td><td>${trig}</td>`+
+        `<td><span class="badge ${cs.turtCls}">${cs.turtLbl}</span></td></tr>`);
+    }
+  }
+  document.getElementById("radarBody").innerHTML = rows.join("");
+}
+
+function renderSelectedMeta(){
+  const cs = getCoinSummary(selCoin);
+  document.getElementById("selSym").textContent = `${selCoin} PERP • ${chartTf.toUpperCase()} (${engineMode} MODE)`;
+  document.getElementById("selLtp").textContent = fmtPx(cs.ltp, selCoin);
+
+  const stEl = document.getElementById("selStatus");
+  if(engineMode === "TURTLE" || (!cs.isBig3 && !cs.isAlt5)){ stEl.textContent = cs.turtLbl; stEl.className = "badge " + cs.turtCls; }
+  else{ stEl.textContent = cs.duoLbl; stEl.className = "badge " + cs.duoCls; }
+
+  const syEl = document.getElementById("selSyncBadge");
+  if(cs.sync){
+    syEl.style.display = "inline-block";
+    syEl.textContent = cs.sync === "CONF" ? "🔥 A+ CONFLUENCE" : "⚠️ ENGINE CLASH";
+    syEl.className = "badge " + (cs.sync === "CONF" ? "b-conf" : "b-clash");
+  }else{ syEl.style.display = "none"; }
+
+  if(engineMode !== "TURTLE" && cs.isBig3 && radarSub[selCoin] && cs.ltp > 0){
+    const r = radarSub[selCoin];
+    document.getElementById("m1Lbl").textContent = "4H LIVE LONG TRIGGER";
+    document.getElementById("m1Val").textContent = fmtPx(r.hi24, selCoin);
+    document.getElementById("m1Sub").textContent = `Dist: ${((r.hi24-cs.ltp)/cs.ltp*100).toFixed(2)}%`;
+    document.getElementById("m2Lbl").textContent = "4H LIVE SHORT TRIGGER";
+    document.getElementById("m2Val").textContent = fmtPx(r.lo24, selCoin);
+    document.getElementById("m2Sub").textContent = `Dist: ${((cs.ltp-r.lo24)/cs.ltp*100).toFixed(2)}%`;
+    document.getElementById("m3Lbl").textContent = "SUB 4H STOP & PYRAMID";
+    document.getElementById("m3Val").textContent = `2.8× ATR = ${fmtPx(2.8*r.a4, selCoin)}`;
+    document.getElementById("m3Sub").textContent = `Trail 3.0× ATR | Pyr @ +1.1R & +2.2R`;
+    document.getElementById("m4Lbl").textContent = "FUNDING Z-SCORE (120B)";
+    document.getElementById("m4Val").textContent = `${r.fz===null?'FZ: N/A':'FZ: '+(r.fz>=0?'+':'')+r.fz.toFixed(2)} | 1D:${r.reg}`;
+    document.getElementById("m4Sub").textContent = `Long ≤ +0.50 | Short ≥ -0.50`;
+  }else if(engineMode !== "TURTLE" && cs.isAlt5 && radarSqz[selCoin] && cs.ltp > 0){
+    const r = radarSqz[selCoin];
+    document.getElementById("m1Lbl").textContent = "1D SQZ LONG (>10D HI)";
+    document.getElementById("m1Val").textContent = fmtPx(r.hi10, selCoin);
+    document.getElementById("m1Sub").textContent = `EMA50 Bias: ${r.bias}`;
+    document.getElementById("m2Lbl").textContent = "1D SQZ SHORT (<10D LO)";
+    document.getElementById("m2Val").textContent = fmtPx(r.lo10, selCoin);
+    document.getElementById("m2Sub").textContent = `EMA50: ${fmtPx(r.e50, selCoin)}`;
+    document.getElementById("m3Lbl").textContent = "FIXED 2.2R PROFIT TARGET";
+    document.getElementById("m3Val").textContent = `TP Move: ${(2.2*1.6*r.a14/cs.ltp*100).toFixed(1)}%`;
+    document.getElementById("m3Sub").textContent = `SL: 1.6× ATR14 | Max Hold 20d`;
+    document.getElementById("m4Lbl").textContent = "SQUEEZE RATIO (ATR10/30)";
+    document.getElementById("m4Val").textContent = `${r.rat.toFixed(2)}× (${r.sqz?'ARMED SQZ':'WIDE'})`;
+    document.getElementById("m4Sub").textContent = `Triggers when ≤ 0.96× or P45`;
+  }else if(cs.tu && cs.ltp > 0){
+    const tu = cs.tu;
+    document.getElementById("m1Lbl").textContent = "20D LONG BREAKOUT";
+    document.getElementById("m1Val").textContent = fmtPx(tu.hi20, selCoin);
+    document.getElementById("m1Sub").textContent = `Dist: ${((tu.hi20-cs.ltp)/cs.ltp*100).toFixed(2)}%`;
+    document.getElementById("m2Lbl").textContent = "20D SHORT BREAKDOWN";
+    document.getElementById("m2Val").textContent = fmtPx(tu.lo20, selCoin);
+    document.getElementById("m2Sub").textContent = `Dist: ${((cs.ltp-tu.lo20)/cs.ltp*100).toFixed(2)}%`;
+    document.getElementById("m3Lbl").textContent = "10D CHANNEL EXIT";
+    document.getElementById("m3Val").textContent = `L:${fmtPx(tu.lo10,selCoin)} | S:${fmtPx(tu.hi10,selCoin)}`;
+    document.getElementById("m3Sub").textContent = `Next-open exit on 1D close breach`;
+    document.getElementById("m4Lbl").textContent = "WILDER ATR(20) & 2× SL";
+    document.getElementById("m4Val").textContent = `${fmtPx(tu.a20,selCoin)} (${(2*tu.a20/cs.ltp*100).toFixed(1)}%)`;
+    document.getElementById("m4Sub").textContent = `BTC 200D Regime: ${tu.reg===1?'BULL':'BEAR'}`;
+  }
+
+  const base = SHORT[selCoin];
+  document.getElementById("lkDelta").href = `https://www.delta.exchange/app/futures/trade/${base}/${base}USD`;
+  document.getElementById("lkCoinDcx").href = `https://coindcx.com/futures/${selCoin}`;
+  document.getElementById("lkBybit").href = `https://www.bybit.com/trade/usdt/${selCoin}`;
+  updateTicket();
+}
+
+function setPlanMode(m){
+  planMode = m;
+  document.getElementById("ptTrig").classList.toggle("on", m === "TRIGGER");
+  document.getElementById("ptLive").classList.toggle("on", m === "LIVE");
+  updateTicket();
+}
+
+function getTicketPlan(){
+  const cs = getCoinSummary(selCoin);
+  if(!cs || !cs.ltp || cs.ltp <= 0) return null;
+  const eq = Math.max(100, Number(document.getElementById("inpEq").value) || 1000);
+  const scale = Number(document.getElementById("inpRisk").value) || 1.0;
+  const lev = Number(document.getElementById("inpLev").value) || 3.5;
+  const ltp = cs.ltp;
+
+  let eng = "TURTLE", side = (cs.tu && cs.tu.reg === -1) ? -1 : 1;
+  let stopDist = (cs.tu && cs.tu.a20 > 0 ? 2.0 * cs.tu.a20 : ltp * 0.08);
+  let tpDist = 0, trigPx = ltp, exitHint = "10D Channel Close", add1Px = 0, confirmRule = "1D Close";
+
+  if(engineMode !== "TURTLE" && cs.isBig3 && radarSub[selCoin] && radarSub[selCoin].a4 > 0){
+    const r = radarSub[selCoin];
+    eng = "SUB4H";
+    side = r.reg === "BEAR" ? -1 : 1;
+    stopDist = 2.8 * r.a4;
+    trigPx = side === 1 ? r.hi24 : r.lo24;
+    confirmRule = "4H Close";
+    exitHint = "Trail 3.0× ATR4";
+  }else if(engineMode !== "TURTLE" && cs.isAlt5 && radarSqz[selCoin] && radarSqz[selCoin].a14 > 0){
+    const r = radarSqz[selCoin];
+    eng = "SQZ1D";
+    side = r.bias === "BEAR" ? -1 : 1;
+    stopDist = 1.6 * r.a14;
+    tpDist = 2.2 * stopDist;
+    trigPx = side === 1 ? r.hi10 : r.lo10;
+    confirmRule = "1D Close (SQZ)";
+    exitHint = "Fixed 2.2R Limit TP";
+  }else if(cs.tu){
+    trigPx = side === 1 ? cs.tu.hi20 : cs.tu.lo20;
+    exitHint = `10D Exit @ ${fmtPx(side===1?cs.tu.lo10:cs.tu.hi10, selCoin)}`;
+  }
+
+  const usePx = (planMode === "TRIGGER" && trigPx > 0) ? trigPx : ltp;
+  const stopPct = Math.max(stopDist / usePx, 0.015);
+  const riskFrac = 0.02 * scale;
+  const notional = Math.min((eq * riskFrac) / stopPct, eq * lev);
+  const margin = notional / lev;
+  const qty = notional / usePx;
+  const riskUsd = notional * stopPct;
+  const sl = usePx - side * stopDist;
+  const tp = tpDist > 0 ? (usePx + side * tpDist) : 0;
+  if(eng === "SUB4H") add1Px = usePx + side * 1.10 * stopDist;
+  const distPct = ((usePx - ltp) / ltp) * 100;
+  return {eng, side, ltp, entry: usePx, trigPx, distPct, notional, margin, qty, riskUsd, stopPct, sl, tp, add1Px, exitHint, confirmRule, lev, eq};
+}
+
+function updateTicket(){
+  const p = getTicketPlan();
+  if(!p) return;
+  const isL = p.side === 1;
+  const tb = document.getElementById("tkBadge");
+  tb.textContent = `${p.eng} • ${SHORT[selCoin]} ${isL?'LONG':'SHORT'}`;
+  tb.className = "badge " + (isL ? "b-long" : "b-short");
+
+  document.getElementById("tkEntLbl").textContent = planMode === "TRIGGER"
+    ? `1. ${isL?'BUY':'SELL'} TRIGGER (${p.confirmRule})`
+    : `1. LIVE MARKET / LIMIT ENTRY`;
+  document.getElementById("tkEntry").textContent = fmtPx(p.entry, selCoin);
+  document.getElementById("tkEntSub").textContent = planMode === "TRIGGER"
+    ? `${p.distPct>=0?'+':''}${p.distPct.toFixed(2)}% from LTP (${fmtPx(p.ltp,selCoin)})`
+    : `Live LTP • Trigger: ${fmtPx(p.trigPx,selCoin)}`;
+
+  document.getElementById("tkSl").textContent = `${fmtPx(p.sl, selCoin)} (-${(p.stopPct*100).toFixed(1)}%)`;
+  document.getElementById("tkRisk").textContent = `Max Loss: ${fmtMoney(p.riskUsd)}`;
+
+  if(p.tp > 0){
+    document.getElementById("tkTpLbl").textContent = "3. FIXED 2.2R TARGET (LIMIT TP)";
+    document.getElementById("tkTp").textContent = `${fmtPx(p.tp, selCoin)} (+${(p.stopPct*220).toFixed(1)}%)`;
+    document.getElementById("tkTpSub").textContent = `Est Profit: ${fmtMoney(p.riskUsd * 2.2)} • Max 20d`;
+  }else if(p.eng === "SUB4H"){
+    document.getElementById("tkTpLbl").textContent = "3. ADD-1 (+1.1R) & TRAIL";
+    document.getElementById("tkTp").textContent = `Add1: ${fmtPx(p.add1Px, selCoin)}`;
+    document.getElementById("tkTpSub").textContent = `BE SL after Add-1 • ${p.exitHint}`;
+  }else{
+    document.getElementById("tkTpLbl").textContent = "3. 10D CHANNEL TRAIL EXIT";
+    document.getElementById("tkTp").textContent = p.exitHint;
+    document.getElementById("tkTpSub").textContent = `No fixed TP — rides full trend`;
+  }
+
+  document.getElementById("tkNotional").textContent = `${p.qty>=10?p.qty.toFixed(1):p.qty.toFixed(4)} ${SHORT[selCoin]}`;
+  document.getElementById("tkMargin").textContent = `Size ${fmtMoney(p.notional)} | Mgn ${fmtMoney(p.margin)} (${p.lev}×)`;
+
+  document.getElementById("tkNote").innerHTML = planMode === "TRIGGER"
+    ? `💡 <b>Broker Rule:</b> Safest entry = wait for <b>${p.confirmRule}</b> beyond ${fmtPx(p.entry,selCoin)}, ya broker mein <b>Stop-Limit + Hard SL</b> pre-place karein.`
+    : `⚡ <b>Instant Mode:</b> Current live price par exact ATR risk sizing aur Hard SL calculate hai.`;
+}
+
+function copyOrderTicket(){
+  const p = getTicketPlan();
+  if(!p){ toast("Wait for data sync..."); return; }
+  const sLbl = p.side === 1 ? "LONG" : "SHORT";
+  const mLbl = planMode === "TRIGGER" ? `TRIGGER (${p.confirmRule})` : "LIVE LTP";
+  const tpLine = p.tp > 0
+    ? `\nTarget (2.2R Limit TP): ${fmtPx(p.tp,selCoin)}`
+    : (p.eng === "SUB4H" ? `\nPyr Add-1 (+1.1R): ${fmtPx(p.add1Px,selCoin)}\nExit: ${p.exitHint}` : `\nExit: ${p.exitHint}`);
+  const txt = `RUDRA ${p.eng} ORDER [${mLbl}]\n${selCoin} ${sLbl} (${p.lev}x Isolated)\nEntry: ${fmtPx(p.entry,selCoin)} | Qty: ${p.qty.toFixed(4)} ($${p.notional.toFixed(0)})\nHard SL: ${fmtPx(p.sl,selCoin)} (Risk ~$${p.riskUsd.toFixed(1)})${tpLine}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => toast("Broker Order Ticket Copied!"));
+  }else{ toast("Copied: " + sLbl + " " + SHORT[selCoin]); }
+}
+
+function saveSim(){
+  try{
+    localStorage.setItem("rudra_v4_simpos", JSON.stringify(simPos));
+    localStorage.setItem("rudra_v4_simlog", JSON.stringify(simLog));
+  }catch(e){}
+}
+
+function openSim(side){
+  const p = getTicketPlan();
+  if(!p){ toast("Wait for live prices..."); return; }
+  const stopDist = Math.abs(p.entry - p.sl);
+  const tpDist = p.tp > 0 ? Math.abs(p.tp - p.entry) : 0;
+  simPos = {
+    sym: selCoin, eng: p.eng, side, entry: p.ltp,
+    sl: p.ltp - side * stopDist,
+    tp: tpDist > 0 ? (p.ltp + side * tpDist) : 0,
+    notional: p.notional, margin: p.margin, lev: p.lev
+  };
+  saveSim();
+  document.getElementById("simBox").style.display = "block";
+  document.getElementById("simBtns").style.display = "none";
+  updateSimLive(); drawEngineLevels();
+  toast(`Live Paper ${side===1?'LONG':'SHORT'} ${SHORT[selCoin]} Opened!`);
+}
+
+function updateSimLive(){
+  if(!simPos){
+    document.getElementById("simBox").style.display = "none";
+    document.getElementById("simBtns").style.display = "grid";
+    return;
+  }
+  document.getElementById("simBox").style.display = "block";
+  document.getElementById("simBtns").style.display = "none";
+  const ltp = livePx[simPos.sym] || simPos.entry;
+  const ret = simPos.side * (ltp - simPos.entry) / simPos.entry;
+  const net = simPos.notional * (ret - 2 * DELTA_TAKER);
+  const roe = (net / simPos.margin) * 100;
+  const st = document.getElementById("simTitle");
+  st.textContent = `${simPos.eng} ${simPos.side===1?'LONG':'SHORT'} ${SHORT[simPos.sym]} ${simPos.lev}×`;
+  st.className = simPos.side === 1 ? "grn" : "red";
+  const sp = document.getElementById("simPnl");
+  sp.textContent = `${fmtPnl(net)} (${roe>=0?'+':''}${roe.toFixed(1)}%)`;
+  sp.className = net >= 0 ? "grn" : "red";
+  const tpS = simPos.tp > 0 ? ` | TP:${fmtPx(simPos.tp,simPos.sym)}` : "";
+  document.getElementById("simSub").textContent = `E:${fmtPx(simPos.entry,simPos.sym)} | LTP:${fmtPx(ltp,simPos.sym)} | SL:${fmtPx(simPos.sl,simPos.sym)}${tpS}`;
+  if((simPos.side===1 && ltp<=simPos.sl) || (simPos.side===-1 && ltp>=simPos.sl)) closeSim("SL HIT");
+  else if(simPos.tp>0 && ((simPos.side===1 && ltp>=simPos.tp) || (simPos.side===-1 && ltp<=simPos.tp))) closeSim("2.2R TP HIT");
+}
+
+function closeSim(reason){
+  if(!simPos) return;
+  const ltp = livePx[simPos.sym] || simPos.entry;
+  const ret = simPos.side * (ltp - simPos.entry) / simPos.entry;
+  const fee = DELTA_TAKER + (reason === "2.2R TP HIT" ? DELTA_MAKER : DELTA_TAKER);
+  const net = simPos.notional * (ret - fee);
+  simLog.unshift({
+    tm: new Date().toTimeString().slice(0,5), eng: simPos.eng, sym: simPos.sym,
+    side: simPos.side, reason, usd: net
+  });
+  if(simLog.length > 25) simLog.pop();
+  toast(`Closed ${SHORT[simPos.sym]} (${reason}): ${fmtPnl(net)}`);
+  simPos = null;
+  saveSim();
+  updateSimLive(); renderSimLog(); drawEngineLevels();
+}
+
+function renderSimLog(){
+  const box = document.getElementById("simLogBox");
+  if(!simLog.length){
+    box.innerHTML = `<div class="litem mut"><span>No manual paper trades yet — tap Paper Long/Short above.</span></div>`;
+    return;
+  }
+  box.innerHTML = simLog.map(t =>
+    `<div class="litem"><span>${t.tm} <span class="badge b-flt">${t.eng}</span> <b>${t.side===1?'L':'S'} ${SHORT[t.sym]}</b> (${t.reason})</span>`+
+    `<span class="${t.usd>=0?'grn':'red'}" style="font-weight:900">${fmtPnl(t.usd)}</span></div>`
+  ).join("");
+}
+
+function clearSimLog(){
+  simLog = []; saveSim(); renderSimLog();
+}
+
+function renderTrackers(){
+  let duoFloat = 0, turtFloat = 0;
+  const openHtml = [];
+
+  if(duoState){
+    for(const [eng, dict] of [["SUB4H", duoState.sub_pos], ["SQZ1D", duoState.sqz_pos]]){
+      for(const s of Object.keys(dict)){
+        const p = dict[s], ltp = livePx[s] || p.entry;
+        const pnl = p.notional * (p.side * (ltp - p.entry) / p.entry);
+        duoFloat += pnl;
+        if(engineMode !== "TURTLE"){
+          const extra = eng==="SQZ1D" ? `TP ${fmtPx(p.tp,s)}` : `L${p.adds+1}/3`;
+          openHtml.push(`<div class="litem"><span><span class="badge ${eng==='SUB4H'?'b-arm':'b-sqz'}">${eng}</span> <b class="${p.side===1?'grn':'red'}">${p.side===1?'L':'S'} ${SHORT[s]}</b> @${fmtPx(p.entry,s)} • ${extra}</span><span class="${pnl>=0?'grn':'red'}" style="font-weight:900">${fmtPnl(pnl)}</span></div>`);
+        }
+      }
+    }
+    const mtm = duoState.equity + duoFloat;
+    const pct = (mtm / duoState.startEq - 1) * 100;
+    const de = document.getElementById("duoEq");
+    de.textContent = `${fmtMoney(mtm)} (${pct>=0?'+':''}${pct.toFixed(1)}%)`;
+    de.className = "mval " + (pct >= 0 ? "grn" : "red");
+    const tr = duoState.trades, w = tr.filter(x=>x.usd>0).length;
+    document.getElementById("duoSub").textContent = `${tr.length} tr | WR ${tr.length?(w/tr.length*100).toFixed(0):0}% | Flt ${fmtPnl(duoFloat)}`;
+  }
+
+  if(turtState){
+    for(const s of Object.keys(turtState.positions)){
+      const p = turtState.positions[s], ltp = livePx[s] || p.entry;
+      const pnl = p.eq * p.size * (p.side * (ltp - p.entry) / p.entry);
+      turtFloat += pnl;
+      if(engineMode !== "DUO"){
+        openHtml.push(`<div class="litem"><span><span class="badge b-flt">TURTLE</span> <b class="${p.side===1?'grn':'red'}">${p.side===1?'L':'S'} ${SHORT[s]}</b> @${fmtPx(p.entry,s)} • SL ${fmtPx(p.sl,s)}</span><span class="${pnl>=0?'grn':'red'}" style="font-weight:900">${fmtPnl(pnl)}</span></div>`);
+      }
+    }
+    if(engineMode !== "DUO"){
+      for(const s of Object.keys(turtState.pending)){
+        const pd = turtState.pending[s];
+        const act = pd.action === "ENTRY" ? `PEND ${pd.side===1?'LONG':'SHORT'}` : "PEND EXIT";
+        openHtml.push(`<div class="litem"><span class="amb"><b>⏳ TURTLE ${act} ${SHORT[s]}</b></span><span class="mut">05:30 IST open</span></div>`);
+      }
+    }
+    const mtm = turtState.equity + turtFloat;
+    const pct = (mtm / turtState.startEq - 1) * 100;
+    const te = document.getElementById("turtEq");
+    te.textContent = `${fmtMoney(mtm)} (${pct>=0?'+':''}${pct.toFixed(1)}%)`;
+    te.className = "mval " + (pct >= 0 ? "grn" : "red");
+    const tr = turtState.trades, w = tr.filter(x=>x.usd>0).length;
+    document.getElementById("turtSub").textContent = `${tr.length} tr | WR ${tr.length?(w/tr.length*100).toFixed(0):0}% | Flt ${fmtPnl(turtFloat)}`;
+  }
+
+  document.getElementById("openBox").innerHTML = openHtml.length
+    ? openHtml.join("")
+    : `<div class="litem mut"><span>No active or pending positions — watching breakouts.</span></div>`;
+
+  let closedList = [];
+  if(engineMode === "DUO" && duoState) closedList = duoState.trades;
+  else if(engineMode === "TURTLE" && turtState) closedList = turtState.trades;
+  else closedList = [...(duoState?duoState.trades:[]), ...(turtState?turtState.trades:[])].sort((a,b)=>b.ts-a.ts);
+
+  document.getElementById("closedBox").innerHTML = closedList.length
+    ? closedList.slice(0, 18).map(t =>
+        `<div class="litem"><span>${t.date.slice(5)} <span class="badge ${t.eng==='SUB4H'?'b-arm':(t.eng==='SQZ1D'?'b-sqz':'b-flt')}">${t.eng}</span> <b>${t.side===1?'L':'S'} ${SHORT[t.coin]}</b> (${t.reason})</span>`+
+        `<span class="${t.usd>=0?'grn':'red'}" style="font-weight:900">${fmtPnl(t.usd)}</span></div>`
+      ).join("")
+    : `<div class="litem mut"><span>No closed trades in ${winDays}D window.</span></div>`;
+}
+
+function setEngine(m){
+  engineMode = m;
+  document.querySelectorAll(".etab").forEach(el => el.classList.toggle("on", el.dataset.eng === m));
+  renderCoinStrip(); renderSelectedMeta(); renderTrackers(); drawEngineLevels();
+}
+function selectCoin(s){
+  selCoin = s;
+  renderCoinStrip(); renderRadarTable(); renderSelectedMeta(); loadChartSeries();
+}
+function setTf(tf){
+  chartTf = tf;
+  document.querySelectorAll(".tf-btn[data-tf]").forEach(b => b.classList.toggle("on", b.dataset.tf === tf));
+  renderSelectedMeta(); loadChartSeries();
+}
+function setWin(d){
+  winDays = d;
+  document.querySelectorAll(".tf-btn[data-win]").forEach(b => b.classList.toggle("on", Number(b.dataset.win) === d));
+  recomputeEngines();
+}
+function onSizingInput(){
+  updateTicket();
+  clearTimeout(sizeDebTmr);
+  sizeDebTmr = setTimeout(() => { if(isBooted) recomputeEngines(); }, 300);
+}
+function onSizingChange(){
+  clearTimeout(sizeDebTmr);
+  updateTicket();
+  if(isBooted) recomputeEngines();
+}
+function recomputeEngines(){
+  duoState = runHtfDuoEngine(winDays);
+  turtState = runTurtleEngine(winDays);
+  renderHero(); renderCoinStrip(); renderRadarTable(); renderSelectedMeta(); renderTrackers(); drawEngineLevels();
+}
+function switchVenue(){
+  venue = (venue === "bybit") ? "binance" : "bybit";
+  connectWs(); loadChartSeries();
+}
+
+function connectWs(){
+  wsSeq++;
+  const mySeq = wsSeq;
+  totalTicks = 0;
+  clearInterval(pingTmr); clearTimeout(reconTmr); clearTimeout(watchTmr);
+  if(ws){ try{ ws.onclose = null; ws.onmessage = null; ws.close(); }catch(e){} ws = null; }
+  setWsBadge("warn", `CONNECTING ${venue.toUpperCase()}...`);
+
+  watchTmr = setTimeout(() => {
+    if(mySeq !== wsSeq || totalTicks > 0) return;
+    venue = (venue === "bybit") ? "binance" : "bybit";
+    connectWs();
+  }, 4500);
+
+  if(venue === "bybit"){
+    ws = new WebSocket("wss://stream.bybit.com/v5/public/linear");
+    ws.onopen = () => {
+      if(mySeq !== wsSeq) return;
+      setWsBadge("live", "TICK WS • BYBIT");
+      const args = [...ALL9.map(c => "publicTrade." + c), ...ALL9.map(c => "tickers." + c)];
+      ws.send(JSON.stringify({op:"subscribe", args}));
+      pingTmr = setInterval(() => { if(ws && ws.readyState===1) ws.send('{"op":"ping"}'); }, 20000);
+    };
+    ws.onmessage = ev => {
+      if(mySeq !== wsSeq) return;
+      try{
+        const m = JSON.parse(ev.data);
+        if(!m || !m.topic || !m.data) return;
+        if(m.topic.startsWith("publicTrade.") && Array.isArray(m.data) && m.data.length){
+          const tr = m.data[m.data.length - 1];
+          const px = Number(tr.p);
+          if(px > 0) onTick(tr.s, px);
+        }else if(m.topic.startsWith("tickers.")){
+          const d = m.data;
+          const px = Number(d.lastPrice || d.bid1Price || d.ask1Price || 0);
+          if(px > 0 && d.symbol) onTick(d.symbol, px);
+        }
+      }catch(e){}
+    };
+  }else{
+    const streams = ALL9.map(c => c.toLowerCase() + "@bookTicker").join("/");
+    ws = new WebSocket(`wss://fstream.binance.com/stream?streams=${streams}`);
+    ws.onopen = () => { if(mySeq === wsSeq) setWsBadge("live", "TICK WS • BINANCE"); };
+    ws.onmessage = ev => {
+      if(mySeq !== wsSeq) return;
+      try{
+        const w = JSON.parse(ev.data), d = w && w.data;
+        if(!d || !d.s) return;
+        const b = Number(d.b), a = Number(d.a);
+        const px = (b > 0 && a > 0) ? (b + a) / 2 : Number(d.b || d.a || 0);
+        if(px > 0) onTick(d.s, px);
+      }catch(e){}
+    };
+  }
+  ws.onclose = () => {
+    if(mySeq !== wsSeq) return;
+    setWsBadge("warn", "RECONNECTING...");
+    reconTmr = setTimeout(connectWs, 2500);
+  };
+}
+
+function onTick(s, px){
+  tickCount++; totalTicks++;
+  const old = livePx[s] || px;
+  prevPx[s] = old; livePx[s] = px;
+  const up = px > old, dn = px < old;
+  const col = up ? "#4ade80" : (dn ? "#f87171" : null);
+
+  const pxEl = document.getElementById("px_" + s);
+  if(pxEl){ pxEl.textContent = fmtPx(px, s); if(col) pxEl.style.color = col; }
+  const rpxEl = document.getElementById("rpx_" + s);
+  if(rpxEl){ rpxEl.textContent = fmtPx(px, s); if(col) rpxEl.style.color = col; }
+
+  if(up || dn){
+    const cEl = document.getElementById("card_" + s);
+    if(cEl){
+      cEl.classList.remove("fl-g","fl-r"); cEl.classList.add(up?"fl-g":"fl-r");
+      setTimeout(() => cEl.classList.remove("fl-g","fl-r"), 160);
+    }
+  }
+  if(s === "BTCUSDT"){
+    const rb = document.getElementById("regBtc");
+    if(rb){ rb.textContent = "$" + fmtPx(px, "BTCUSDT"); if(col) rb.style.color = col; }
+  }
+  if(s === selCoin){
+    const sl = document.getElementById("selLtp");
+    if(sl){ sl.textContent = fmtPx(px, selCoin); if(col) sl.style.color = col; }
+    if(candleSeries && chartSym === selCoin && curBars.length){
+      const tfMs = TF_MS[chartTf] || H4_MS;
+      const bucketMs = Math.floor(Date.now() / tfMs) * tfMs;
+      let lb = curBars[curBars.length - 1];
+      if(bucketMs > lb.t){
+        lb = {t: bucketMs, o: px, h: px, l: px, c: px};
+        curBars.push(lb);
+      }else{
+        lb.c = px; if(px > lb.h) lb.h = px; if(px < lb.l) lb.l = px;
+      }
+      candleSeries.update({ time: Math.floor(lb.t / 1000), open: lb.o, high: lb.h, low: lb.l, close: lb.c });
+    }
+  }
+  if(simPos && simPos.sym === s) updateSimLive();
+
+  const now = Date.now();
+  if(now - lastSlowPaint > 600){
+    lastSlowPaint = now;
+    renderTrackers();
+  }
+}
+
+async function boot(){
+  setWsBadge("warn", "SYNCING 9 COINS...");
+  const now = Date.now();
+
+  const d1Res = await Promise.allSettled(ALL9.map(s => fetchKlinesSafe(s, "1d", 420)));
+  const h4Res = await Promise.allSettled(BIG3.map(s => fetchKlinesSafe(s, "4h", 1000)));
+  const fhRes = await Promise.allSettled(BIG3.map(s => fetchFundingHist(s)));
+
+  let okCoins = 0;
+  ALL9.forEach((s, i) => {
+    if(d1Res[i].status === "fulfilled" && d1Res[i].value.length){
+      const arr = d1Res[i].value;
+      hist1d[s] = arr.filter(b => b.t + DAY_MS <= now);
+      livePx[s] = arr[arr.length - 1].c;
+      okCoins++;
+    }
+  });
+  BIG3.forEach((s, i) => {
+    if(h4Res[i].status === "fulfilled" && h4Res[i].value.length){
+      hist4h[s] = h4Res[i].value.filter(b => b.t + H4_MS <= now);
+    }
+    if(fhRes[i].status === "fulfilled"){
+      fund4h[s] = fhRes[i].value;
+    }
+  });
+
+  if(okCoins < 3){
+    setWsBadge("warn", "FEED ERROR — TAP SYNC");
+    toast("Network issue — tap Sync to retry");
+    return;
+  }
+
+  isBooted = true;
+  recomputeEngines();
+  updateSimLive();
+  renderSimLog();
+  await loadChartSeries();
+  connectWs();
+}
+
+setInterval(() => {
+  document.getElementById("tpsLbl").textContent = `${tickCount} t/s`;
+  tickCount = 0;
+  const now = Date.now();
+  const cur4h = Math.floor(now / H4_MS);
+  if(isBooted && cur4h > last4hBucket){
+    last4hBucket = cur4h;
+    setTimeout(boot, 5000);
+  }
+  const rem4 = Math.max(0, Math.floor(((cur4h + 1) * H4_MS - now) / 1000));
+  const remD = Math.max(0, Math.floor(((Math.floor(now / DAY_MS) + 1) * DAY_MS - now) / 1000));
+  const fmt = s => `${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}`;
+  document.getElementById("utcCd").textContent = `4H:${fmt(rem4)} | 1D:${fmt(remD)}`;
+}, 1000);
+
+boot();
+</script>
+</body>
+</html>
