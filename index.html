@@ -71,7 +71,7 @@
   .price-big{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;transition:color .12s}
 
   .tv-wrap{position:relative;border:1px solid #1e293b;border-radius:10px;overflow:hidden;background:#050911}
-  #tvChart{width:100%;height:305px}
+  #tvChart{width:100%;height:305px;touch-action:none;user-select:none;-webkit-user-select:none}
   @media(min-width:940px){#tvChart{height:380px}}
   .tv-leg{position:absolute;top:6px;left:8px;z-index:10;display:flex;gap:7px;flex-wrap:wrap;font-size:9px;font-weight:800;pointer-events:none;background:rgba(5,9,17,.84);padding:3px 7px;border-radius:6px;border:1px solid #1e293b}
 
@@ -139,6 +139,57 @@
   .xp-btn{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#050911;font-weight:900;font-size:11px;padding:8px 13px;border-radius:9px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 12px rgba(245,158,11,.35)}
   .hotbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#081224;border:1px solid #1e3a5f;border-radius:9px;padding:6px 10px;margin-bottom:8px;font-size:10.5px;font-weight:800}
   .hotbtn{background:#1d4ed8;border:1px solid #60a5fa;color:#fff;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:900;cursor:pointer}
+
+  /* Smooth Light / Dark Theme */
+  body.light{background:#eef2f7;color:#0f172a}
+  body.light .topbar{background:rgba(255,255,255,.95);border-bottom-color:#cbd5e1}
+  body.light .pill,body.light .tf-btn,body.light .ws-pill,body.light .bk-btn,body.light .ptbtn{background:#fff;border-color:#cbd5e1;color:#1e293b}
+  body.light .pill.on,body.light .tf-btn.on{background:#1d4ed8;border-color:#2563eb;color:#fff}
+  body.light .ptbtn.on{background:#dbeafe;border-color:#2563eb;color:#1e3a8a}
+  body.light .ws-pill.live{background:#dcfce7;border-color:#16a34a;color:#166534}
+  body.light .ws-pill.warn{background:#fef3c7;border-color:#d97706;color:#92400e}
+  body.light .tps{background:#dcfce7;border-color:#86efac;color:#15803d}
+  body.light .cd-pill{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+  body.light .etab,body.light .cbox,body.light .card,body.light .gcard{background:#fff;border-color:#cbd5e1;color:#0f172a}
+  body.light .etab .et-t{color:#0f172a}
+  body.light .etab .et-s,body.light .hero-s,body.light .mlbl,body.light .bp-lbl,body.light .msub,body.light .bp-sub,body.light .sfield label,body.light th,body.light .disc{color:#475569}
+  body.light .etab.on{background:linear-gradient(180deg,#e0f2fe,#fff);border-color:#0284c7}
+  body.light .cbox.sel{background:#e0f2fe;border-color:#0284c7}
+  body.light .hero{background:#fff;border-color:#cbd5e1}
+  body.light .hero.bull{background:linear-gradient(120deg,#dcfce7,#f0fdf4 65%,#fff);border-color:#16a34a}
+  body.light .hero.bear{background:linear-gradient(120deg,#fee2e2,#fef2f2 65%,#fff);border-color:#dc2626}
+  body.light .hero.mix{background:linear-gradient(120deg,#fef3c7,#fffbeb 65%,#fff);border-color:#d97706}
+  body.light .hotbar{background:#e0f2fe;border-color:#7dd3fc;color:#0c4a6e}
+  body.light .tv-wrap{background:#fff;border-color:#cbd5e1}
+  body.light .tv-leg{background:rgba(255,255,255,.92);border-color:#cbd5e1}
+  body.light .mbox,body.light .bp-box,body.light .sfield,body.light .pos-card,body.light .gstep{background:#f8fafc;border-color:#cbd5e1}
+  body.light .sfield input,body.light .sfield select,body.light .sfield select option{color:#0f172a;background:#f8fafc}
+  body.light .ticket{background:linear-gradient(180deg,#f0f9ff,#fff);border-color:#38bdf8}
+  body.light .xpromo{background:linear-gradient(110deg,#fef3c7,#fff7ed 60%,#fff);border-color:#f59e0b}
+  body.light .xp-t{color:#9a3412}
+  body.light .xp-s,body.light #tkNote,body.light #simSub,body.light #selSym{color:#475569!important}
+  body.light .gstep b{color:#0f172a}
+  body.light .b-flt{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+  body.light .b-long{background:#dcfce7;color:#166534;border-color:#86efac}
+  body.light .b-short{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+  body.light .b-arm{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+  body.light .b-sqz{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+  body.light .b-conf{background:#bbf7d0;color:#14532d;border-color:#22c55e}
+  body.light .b-clash{background:#fde68a;color:#78350f;border-color:#f59e0b}
+  body.light .grn{color:#15803d}
+  body.light .red{color:#dc2626}
+  body.light .amb{color:#b45309}
+  body.light .cyn,body.light .ctitle{color:#0284c7}
+  body.light .mut{color:#475569}
+  body.light td,body.light .litem{border-bottom-color:#e2e8f0}
+  body.light tr.rrow:hover{background:#f1f5f9}
+  body.light tr.rrow.sel{background:#e0f2fe}
+  body.light .abtn.b-c{background:#0284c7;border-color:#0369a1;color:#fff}
+  body.light .abtn.b-d{background:#e2e8f0;border-color:#cbd5e1;color:#0f172a}
+  body.light .bk-btn:hover{border-color:#0284c7;color:#0284c7}
+  .tf-row{flex-wrap:wrap}
+  .zm-btn{background:#0c1c36;border:1px solid #38bdf8;color:#7dd3fc;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:900;cursor:pointer;line-height:1.1}
+  body.light .zm-btn{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
 </style>
 <!-- GA4 Live Visitor Tracking -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NDQN4H1B1"></script>
@@ -162,6 +213,7 @@
     <div class="ctrl-row">
       <span id="utcCd" class="cd-pill">4H:--:-- | 1D:--:--</span>
       <button class="pill" onclick="boot()" title="Resync all 9 coins">↻ Sync</button>
+      <button id="btnTheme" class="pill" onclick="toggleTheme()" title="Switch Light / Dark Mode">☀️ Light</button>
       <button id="btnCurr" class="pill on" onclick="toggleCurr()">₹ INR + $</button>
       <button class="pill" onclick="toggleGuide()">❓ Guide</button>
       <a class="nifty-cta" href="https://rudra-practice-web.onrender.com" target="_blank" onclick="trackEvt('nifty_topbar_click')">🔥 Try Nifty F&amp;O ↗</a>
@@ -215,6 +267,8 @@
             <button class="tf-btn" data-tf="1h" onclick="setTf('1h')">1H</button>
             <button class="tf-btn on" data-tf="4h" onclick="setTf('4h')">4H</button>
             <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
+            <button class="zm-btn" onclick="zoomChart(0.74)" title="Zoom Out Candles">−</button>
+            <button class="zm-btn" onclick="zoomChart(1.35)" title="Zoom In Candles">+</button>
             <button class="tf-btn" onclick="fitTvChart()" title="Reset Chart Zoom">⟲</button>
           </div>
         </div>
@@ -970,15 +1024,16 @@ function initTvChart(){
     grid: { vertLines: { color: "#0f172a" }, horzLines: { color: "#0f172a" } },
     crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
     rightPriceScale: { borderColor: "#1e293b" },
-    timeScale: { borderColor: "#1e293b", timeVisible: true, secondsVisible: false, fixLeftEdge: true, fixRightEdge: true },
-    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-    handleScale: { axisPressedMouseMove: { time: true, price: false }, mouseWheel: true, pinch: true },
+    timeScale: { borderColor: "#1e293b", timeVisible: true, secondsVisible: false, rightOffset: 6, barSpacing: 7, minBarSpacing: 1.5, fixLeftEdge: false, fixRightEdge: false },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: true },
+    handleScale: { axisPressedMouseMove: { time: true, price: true }, axisDoubleClickReset: { time: true, price: true }, mouseWheel: true, pinch: true },
   });
   candleSeries = tvChart.addCandlestickSeries({
     upColor: "#22c55e", downColor: "#ef4444",
     borderUpColor: "#22c55e", borderDownColor: "#ef4444",
     wickUpColor: "#22c55e", wickDownColor: "#ef4444",
   });
+  applyChartTheme();
   window.addEventListener("resize", () => {
     if(tvChart) tvChart.applyOptions({ width: el.clientWidth, height: el.clientHeight });
   });
@@ -1057,7 +1112,7 @@ async function loadChartSeries(){
   try{ candleSeries.setData([]); }catch(e){}
 
   let bars = null;
-  try{ bars = await fetchKlinesSafe(reqSym, reqTf, 180); }catch(e){}
+  try{ bars = await fetchKlinesSafe(reqSym, reqTf, 260); }catch(e){}
   if(!bars || mySeq !== chartLoadSeq || reqSym !== selCoin || reqTf !== chartTf) return;
 
   curBars = bars;
@@ -1067,7 +1122,8 @@ async function loadChartSeries(){
   candleSeries.setData(bars.map(b => ({ time: Math.floor(b.t / 1000), open: b.o, high: b.h, low: b.l, close: b.c })));
   drawEngineLevels();
   tvChart.priceScale("right").applyOptions({ autoScale: true });
-  tvChart.timeScale().fitContent();
+  tvChart.timeScale().applyOptions({ barSpacing: curBarSp, rightOffset: 6 });
+  tvChart.timeScale().scrollToRealTime();
 }
 
 function renderHero(){
@@ -1509,10 +1565,64 @@ function toggleGuide(){
   const g = document.getElementById("guideModal");
   g.style.display = (g.style.display === "block") ? "none" : "block";
 }
+let curBarSp = 7;
+let isLightTheme = false;
+try{ isLightTheme = (localStorage.getItem("rudra_theme") === "light"); }catch(e){}
+
+function applyChartTheme(){
+  if(!tvChart) return;
+  tvChart.applyOptions(isLightTheme ? {
+    layout: { background: { color: "#ffffff" }, textColor: "#334155", fontSize: 10 },
+    grid: { vertLines: { color: "#e2e8f0" }, horzLines: { color: "#e2e8f0" } },
+    rightPriceScale: { borderColor: "#cbd5e1" },
+    timeScale: { borderColor: "#cbd5e1" },
+  } : {
+    layout: { background: { color: "#050911" }, textColor: "#94a3b8", fontSize: 10 },
+    grid: { vertLines: { color: "#0f172a" }, horzLines: { color: "#0f172a" } },
+    rightPriceScale: { borderColor: "#1e293b" },
+    timeScale: { borderColor: "#1e293b" },
+  });
+}
+
+function applyThemeUI(){
+  document.body.classList.toggle("light", isLightTheme);
+  const b = document.getElementById("btnTheme");
+  if(b) b.textContent = isLightTheme ? "🌙 Dark" : "☀️ Light";
+  const mc = document.querySelector('meta[name="theme-color"]');
+  if(mc) mc.setAttribute("content", isLightTheme ? "#eef2f7" : "#050911");
+  applyChartTheme();
+}
+
+function toggleTheme(){
+  isLightTheme = !isLightTheme;
+  try{ localStorage.setItem("rudra_theme", isLightTheme ? "light" : "dark"); }catch(e){}
+  applyThemeUI();
+  if(typeof trackEvt === "function") trackEvt("theme_toggle", isLightTheme ? "light" : "dark");
+}
+
+function zoomChart(mult){
+  if(!tvChart) return;
+  const ts = tvChart.timeScale();
+  const lr = ts.getVisibleLogicalRange();
+  if(lr){
+    const span = lr.to - lr.from;
+    const newSpan = Math.max(8, Math.min(260, span / mult));
+    const anchor = lr.to;
+    ts.setVisibleLogicalRange({ from: anchor - newSpan, to: anchor });
+    const w = document.getElementById("tvChart").clientWidth || 340;
+    curBarSp = Math.max(1.8, Math.min(40, (w - 58) / newSpan));
+  }else{
+    curBarSp = Math.max(1.8, Math.min(40, curBarSp * mult));
+    ts.applyOptions({ barSpacing: curBarSp });
+  }
+}
+
 function fitTvChart(){
   if(!tvChart) return;
+  curBarSp = 7;
   tvChart.priceScale("right").applyOptions({ autoScale: true });
-  tvChart.timeScale().fitContent();
+  tvChart.timeScale().applyOptions({ barSpacing: 7, rightOffset: 6 });
+  tvChart.timeScale().scrollToRealTime();
 }
 function setEngine(m){
   engineMode = m;
@@ -1619,7 +1729,7 @@ function onTick(s, px){
   const old = livePx[s] || px;
   prevPx[s] = old; livePx[s] = px;
   const up = px > old, dn = px < old;
-  const col = up ? "#4ade80" : (dn ? "#f87171" : null);
+  const col = up ? (isLightTheme ? "#15803d" : "#4ade80") : (dn ? (isLightTheme ? "#dc2626" : "#f87171") : null);
 
   const pxEl = document.getElementById("px_" + s);
   if(pxEl){ pxEl.textContent = fmtPx(px, s); if(col) pxEl.style.color = col; }
