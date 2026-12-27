@@ -126,6 +126,11 @@
   .grn{color:#4ade80}.red{color:#f87171}.amb{color:#fbbf24}.cyn{color:#38bdf8}.pur{color:#c084fc}.mut{color:#94a3b8}
   .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0ea5e9;color:#050911;font-weight:900;font-size:11.5px;padding:7px 14px;border-radius:99px;display:none;z-index:999;box-shadow:0 4px 18px rgba(14,165,233,.4)}
   .disc{font-size:9.5px;color:#64748b;text-align:center;margin-top:8px;line-height:1.45}
+  .gmodal{display:none;position:fixed;inset:0;z-index:999;background:rgba(2,6,14,.86);backdrop-filter:blur(6px);padding:12px;overflow-y:auto}
+  .gcard{max-width:560px;margin:20px auto;background:#0b1220;border:1.5px solid #38bdf8;border-radius:14px;padding:14px;color:#e2e8f0;font-size:12px;line-height:1.55}
+  .gcard h3{margin:0 0 8px;color:#38bdf8;font-size:14px}
+  .gstep{background:#060b16;border:1px solid #1e293b;border-radius:9px;padding:8px 10px;margin-bottom:8px}
+  .gstep b{color:#f8fafc}
 </style>
 </head>
 <body>
@@ -142,12 +147,13 @@
       <span id="utcCd" class="cd-pill">4H:--:-- | 1D:--:--</span>
       <button class="pill" onclick="boot()" title="Resync all 9 coins">↻ Sync</button>
       <button id="btnCurr" class="pill on" onclick="toggleCurr()">₹ INR + $</button>
+      <button class="pill" onclick="toggleGuide()">❓ Guide</button>
       <a class="pill" href="https://rudra-practice-web.onrender.com" target="_blank">🎯 Nifty</a>
     </div>
   </div>
 
   <div class="eng-tabs">
-    <div class="etab on" data-eng="DUO" onclick="setEngine('DUO')">
+    <div class="etab" data-eng="DUO" onclick="setEngine('DUO')">
       <div class="et-t">⚡ HTF DUO AGG-100</div>
       <div class="et-s">Big-3 SUB 4H + Alt-5 SQZ 1D</div>
     </div>
@@ -155,7 +161,7 @@
       <div class="et-t">🐢 TURTLE CTA v4</div>
       <div class="et-s">1D 20D/10D + BTC 200 SMA</div>
     </div>
-    <div class="etab" data-eng="BOTH" onclick="setEngine('BOTH')">
+    <div class="etab on" data-eng="BOTH" onclick="setEngine('BOTH')">
       <div class="et-t">🧩 UNIFIED + CLASH</div>
       <div class="et-s">Confluence &amp; Overlap Guard</div>
     </div>
@@ -192,6 +198,7 @@
             <button class="tf-btn" data-tf="1h" onclick="setTf('1h')">1H</button>
             <button class="tf-btn on" data-tf="4h" onclick="setTf('4h')">4H</button>
             <button class="tf-btn" data-tf="1d" onclick="setTf('1d')">1D</button>
+            <button class="tf-btn" onclick="fitTvChart()" title="Reset Chart Zoom">⟲</button>
           </div>
         </div>
 
@@ -380,6 +387,34 @@
   </div>
 </div>
 <div id="toast" class="toast">Done!</div>
+<div id="guideModal" class="gmodal" onclick="if(event.target.id==='guideModal')toggleGuide()">
+  <div class="gcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3>📘 Rudra Crypto Pro — 60-Second Trader Guide</h3>
+      <button class="pill" onclick="toggleGuide()">✕ Close</button>
+    </div>
+    <div class="gstep"><b>1. 3 Modes Ka Matlab:</b><br>
+      • <b>⚡ HTF DUO:</b> Fast swing — Big-3 (BTC/ETH/SOL) par <b>4H</b> breakout + Alt-5 par <b>1D Squeeze (Fixed 2.2R TP)</b>.<br>
+      • <b>🐢 TURTLE CTA:</b> Slow positional — <b>1D</b> 20-Day breakout / 10-Day exit (BTC 200 SMA filter).<br>
+      • <b>🧩 UNIFIED + CLASH (Best Default):</b> Dono engines ek saath! Agar dono same side hon toh <span class="badge b-conf">A+ SYNC</span> (High Conviction), aur ulta hon toh <span class="badge b-clash">CLASH</span> (Skip/Half Size).
+    </div>
+    <div class="gstep"><b>2. Trade Kab Lena Hai (Status Rule):</b><br>
+      • <span class="badge b-flt">FLAT</span> = Abhi wait karo, trigger door hai.<br>
+      • <span class="badge b-arm">ARM 4H</span> / <span class="badge b-sqz">SQZ BULL/BEAR</span> = Breakout ke paas hai, broker mein order ready rakho.<br>
+      • <span class="badge b-long">CTA/SUB/SQZ LONG</span> ya <span class="badge b-short">SHORT</span> = Signal live chal raha hai (Active Positions mein entry, SL aur live PnL dekho).
+    </div>
+    <div class="gstep"><b>3. Broker Mein Order Kaise Daalein (Delta / CoinDCX / Bybit):</b><br>
+      • Apna <b>Capital ($)</b>, <b>Risk (2%)</b>, aur <b>Leverage (3.5×)</b> set karo.<br>
+      • <b>🎯 PRE-ORDER (AT TRIGGER)</b> mein 4 exact numbers milenge: <b>1. Trigger Entry</b>, <b>2. Hard SL</b>, <b>3. 2.2R Target / Add-1</b>, aur <b>4. Exact Coin Qty</b>.<br>
+      • <b>📋 COPY EXACT ORDER TICKET</b> dabao aur neeche broker button se wahi Entry + Hard SL + TP laga do. Safest entry = 4H/1D candle close confirm hone par.
+    </div>
+    <div class="gstep"><b>4. Live PnL &amp; Practice:</b><br>
+      • <b>Chronological Tracker</b> sabhi traders ke liye 100% same live auto-paper PnL dikhata hai (losses + profits dono real).<br>
+      • <b>PAPER LONG / SHORT</b> buttons aapke apne phone par practice ke liye hain.
+    </div>
+    <button class="abtn b-c" style="width:100%;padding:9px" onclick="toggleGuide()">✅ Samajh Aa Gaya — Back to Desk</button>
+  </div>
+</div>
 
 <script>
 const BIG3 = ["BTCUSDT","ETHUSDT","SOLUSDT"];
@@ -395,7 +430,7 @@ const DAY_MS = 86400000, H4_MS = 14400000;
 const TF_MS = {"15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000};
 
 let venue = "bybit";
-let engineMode = "DUO";
+let engineMode = "BOTH";
 let planMode = "TRIGGER";
 let selCoin = "BTCUSDT";
 let chartTf = "4h";
@@ -873,9 +908,9 @@ function initTvChart(){
     grid: { vertLines: { color: "#0f172a" }, horzLines: { color: "#0f172a" } },
     crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
     rightPriceScale: { borderColor: "#1e293b" },
-    timeScale: { borderColor: "#1e293b", timeVisible: true, secondsVisible: false },
-    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true },
-    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+    timeScale: { borderColor: "#1e293b", timeVisible: true, secondsVisible: false, fixLeftEdge: true, fixRightEdge: true },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+    handleScale: { axisPressedMouseMove: { time: true, price: false }, mouseWheel: true, pinch: true },
   });
   candleSeries = tvChart.addCandlestickSeries({
     upColor: "#22c55e", downColor: "#ef4444",
@@ -897,8 +932,12 @@ function drawEngineLevels(){
   if(!candleSeries || chartSym !== selCoin) return;
   clearPriceLines();
   const cs = getCoinSummary(selCoin);
+  let cMin = Infinity, cMax = -Infinity;
+  curBars.forEach(b => { if(b.l < cMin) cMin = b.l; if(b.h > cMax) cMax = b.h; });
+  const cPad = (cMax - cMin) * 1.4;
   const addL = (price, color, title, style) => {
     if(!price || isNaN(price) || price <= 0) return;
+    if((chartTf === "15m" || chartTf === "1h") && cMin < Infinity && (price < cMin - cPad || price > cMax + cPad)) return;
     priceLines.push(candleSeries.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title }));
   };
 
@@ -1001,12 +1040,23 @@ function renderCoinStrip(){
   document.getElementById("coinStrip").innerHTML = ALL9.map(s => {
     const cs = getCoinSummary(s);
     const sel = s === selCoin ? " sel" : "";
-    const tag1 = (engineMode === "TURTLE" || (!cs.isBig3 && !cs.isAlt5))
-      ? `<span class="badge ${cs.turtCls}">${cs.turtLbl}</span>`
-      : `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
-    const tag2 = cs.sync === "CONF"
-      ? `<span class="badge b-conf">A+ SYNC</span>`
-      : (cs.sync === "CLASH" ? `<span class="badge b-clash">CLASH</span>` : "");
+    let tag1 = "", tag2 = "";
+    if(engineMode === "TURTLE" || (!cs.isBig3 && !cs.isAlt5)){
+      tag1 = `<span class="badge ${cs.turtCls}">${cs.turtLbl}</span>`;
+    }else if(engineMode === "DUO"){
+      tag1 = `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
+    }else{
+      if(cs.duoP && cs.tuP){
+        tag1 = `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
+        tag2 = cs.sync === "CONF" ? `<span class="badge b-conf">A+ SYNC</span>` : `<span class="badge b-clash">CLASH</span>`;
+      }else if(cs.tuP){
+        tag1 = `<span class="badge ${cs.turtCls}">${cs.turtLbl}</span>`;
+        if(cs.duoLbl !== "FLAT") tag2 = `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
+      }else{
+        tag1 = `<span class="badge ${cs.duoCls}">${cs.duoLbl}</span>`;
+        if(cs.turtLbl !== "FLAT" && cs.turtLbl !== "DUO ONLY") tag2 = `<span class="badge ${cs.turtCls}">${cs.turtLbl}</span>`;
+      }
+    }
     const role = cs.isBig3 ? "4H" : (cs.isAlt5 ? "SQZ" : "CTA");
     return `<div id="card_${s}" class="cbox${sel}" onclick="selectCoin('${s}')">`+
       `<div class="cb-top"><span>${SHORT[s]}</span><span class="mut" style="font-size:8px">${role}</span></div>`+
@@ -1072,6 +1122,7 @@ function renderSelectedMeta(){
 
   const stEl = document.getElementById("selStatus");
   if(engineMode === "TURTLE" || (!cs.isBig3 && !cs.isAlt5)){ stEl.textContent = cs.turtLbl; stEl.className = "badge " + cs.turtCls; }
+  else if(engineMode === "BOTH" && !cs.duoP && cs.tuP){ stEl.textContent = cs.turtLbl; stEl.className = "badge " + cs.turtCls; }
   else{ stEl.textContent = cs.duoLbl; stEl.className = "badge " + cs.duoCls; }
 
   const syEl = document.getElementById("selSyncBadge");
@@ -1391,6 +1442,15 @@ function renderTrackers(){
     : `<div class="litem mut"><span>No closed trades in ${winDays}D window.</span></div>`;
 }
 
+function toggleGuide(){
+  const g = document.getElementById("guideModal");
+  g.style.display = (g.style.display === "block") ? "none" : "block";
+}
+function fitTvChart(){
+  if(!tvChart) return;
+  tvChart.priceScale("right").applyOptions({ autoScale: true });
+  tvChart.timeScale().fitContent();
+}
 function setEngine(m){
   engineMode = m;
   document.querySelectorAll(".etab").forEach(el => el.classList.toggle("on", el.dataset.eng === m));
