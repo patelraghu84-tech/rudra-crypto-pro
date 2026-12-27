@@ -131,6 +131,14 @@
   .gcard h3{margin:0 0 8px;color:#38bdf8;font-size:14px}
   .gstep{background:#060b16;border:1px solid #1e293b;border-radius:9px;padding:8px 10px;margin-bottom:8px}
   .gstep b{color:#f8fafc}
+  .nifty-cta{background:linear-gradient(90deg,#f59e0b,#ef4444);border:1px solid #fbbf24;color:#050911!important;padding:5px 11px;border-radius:8px;font-size:10.5px;font-weight:900;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:0 0 12px rgba(245,158,11,.42);display:inline-flex;align-items:center;gap:4px}
+  .nifty-cta:hover{filter:brightness(1.08)}
+  .xpromo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(110deg,#1c1204 0%,#1a0b24 55%,#0b1220 100%);border:1.5px solid #f59e0b;border-radius:12px;padding:10px 12px;margin-bottom:9px;box-shadow:0 0 18px rgba(245,158,11,.14)}
+  .xp-t{font-size:12px;font-weight:900;color:#fde68a}
+  .xp-s{font-size:10px;color:#cbd5e1;margin-top:2px}
+  .xp-btn{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#050911;font-weight:900;font-size:11px;padding:8px 13px;border-radius:9px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 12px rgba(245,158,11,.35)}
+  .hotbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#081224;border:1px solid #1e3a5f;border-radius:9px;padding:6px 10px;margin-bottom:8px;font-size:10.5px;font-weight:800}
+  .hotbtn{background:#1d4ed8;border:1px solid #60a5fa;color:#fff;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:900;cursor:pointer}
 </style>
 <!-- GA4 Live Visitor Tracking -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NDQN4H1B1"></script>
@@ -145,7 +153,7 @@
 <div class="wrap">
   <div class="topbar">
     <div class="brand-row">
-      <span class="brand">⚡ RUDRA CRYPTO PRO v4</span>
+      <span class="brand">⚡ RUDRA CRYPTO PRO</span>
       <button id="wsPill" class="ws-pill warn" onclick="switchVenue()" title="Tap to switch Bybit / Binance Live WS">
         <span class="dot"></span><span id="wsTxt">BOOTING...</span>
       </button>
@@ -156,7 +164,7 @@
       <button class="pill" onclick="boot()" title="Resync all 9 coins">↻ Sync</button>
       <button id="btnCurr" class="pill on" onclick="toggleCurr()">₹ INR + $</button>
       <button class="pill" onclick="toggleGuide()">❓ Guide</button>
-      <a class="pill" href="https://rudra-practice-web.onrender.com" target="_blank">🎯 Nifty</a>
+      <a class="nifty-cta" href="https://rudra-practice-web.onrender.com" target="_blank" onclick="trackEvt('nifty_topbar_click')">🔥 Try Nifty F&amp;O ↗</a>
     </div>
   </div>
 
@@ -187,6 +195,7 @@
     </div>
   </div>
 
+  <div id="hotBar" class="hotbar"><span id="hotTxt" class="cyn">🔍 Scanning best live breakout &amp; active trade across 9 coins...</span><button id="hotBtn" class="hotbtn" onclick="jumpHotCoin()">View Setup →</button></div>
   <div id="coinStrip" class="strip"></div>
 
   <div class="grid-main">
@@ -344,9 +353,9 @@
 
         <div style="font-size:9px;font-weight:800;color:#64748b;margin-top:7px">1-TAP LIVE EXECUTION ON YOUR BROKER:</div>
         <div class="broker-row">
-          <a id="lkDelta" class="bk-btn" href="https://www.delta.exchange/app/futures/trade/BTC/BTCUSD" target="_blank">🇮🇳 Delta India</a>
-          <a id="lkCoinDcx" class="bk-btn" href="https://coindcx.com/futures/BTCUSDT" target="_blank">🇮🇳 CoinDCX</a>
-          <a id="lkBybit" class="bk-btn" href="https://www.bybit.com/trade/usdt/BTCUSDT" target="_blank">🌐 Bybit / Bin</a>
+          <a id="lkDelta" class="bk-btn" onclick="trackEvt('broker_delta')" href="https://www.delta.exchange/app/futures/trade/BTC/BTCUSD" target="_blank">🇮🇳 Delta India</a>
+          <a id="lkCoinDcx" class="bk-btn" onclick="trackEvt('broker_coindcx')" href="https://coindcx.com/futures/BTCUSDT" target="_blank">🇮🇳 CoinDCX</a>
+          <a id="lkBybit" class="bk-btn" onclick="trackEvt('broker_bybit')" href="https://www.bybit.com/trade/usdt/BTCUSDT" target="_blank">🌐 Bybit / Bin</a>
         </div>
       </div>
 
@@ -388,6 +397,14 @@
         <div id="simLogBox" class="logbox" style="max-height:110px"></div>
       </div>
     </div>
+  </div>
+
+  <div class="xpromo">
+    <div>
+      <div class="xp-t">🇮🇳 Also Trade Indian Stock Market? Try Rudra Nifty Options Desk</div>
+      <div class="xp-s">Live Nifty F&amp;O Momentum Cockpit • Intraday Regime, Straddle Squeeze &amp; Real-Time Paper Desk (100% Free)</div>
+    </div>
+    <a class="xp-btn" href="https://rudra-practice-web.onrender.com" target="_blank" onclick="trackEvt('nifty_banner_click')">🎯 Try Nifty Cockpit ↗</a>
   </div>
 
   <div class="disc">
@@ -483,6 +500,43 @@ function fmtPnl(u){
   return `${sg}$${a.toFixed(2)}`;
 }
 function fmtDate(t){ return new Date(t).toISOString().slice(0,10); }
+let hotCoinSym = "BTCUSDT";
+function trackEvt(name, lbl){
+  try{ if(typeof gtag === "function") gtag("event", name, {event_label: lbl || selCoin}); }catch(e){}
+}
+function jumpHotCoin(){
+  if(hotCoinSym){ selectCoin(hotCoinSym); document.getElementById("tvChart").scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+function renderHotBar(){
+  let best = null;
+  for(const s of ALL9){
+    const cs = getCoinSummary(s);
+    if(cs.sync === "CONF"){ best = {s, msg: `🔥 A+ CONFLUENCE LIVE: ${SHORT[s]} — Both HTF Duo &amp; Turtle Aligned!`}; break; }
+  }
+  if(!best){
+    for(const s of ALL9){
+      const cs = getCoinSummary(s);
+      if(cs.duoP){ best = {s, msg: `⚡ LIVE HTF DUO TRADE: ${SHORT[s]} ${cs.duoLbl} — Tap to view SL &amp; Target`}; break; }
+      if(cs.tuP){ best = {s, msg: `🐢 LIVE TURTLE TRADE: ${SHORT[s]} ${cs.turtLbl} — Running live MTM PnL`}; break; }
+    }
+  }
+  if(!best){
+    let minD = 999;
+    for(const s of ALT5){
+      const r = radarSqz[s], ltp = livePx[s] || 0;
+      if(r && r.sqz && ltp > 0){
+        const trg = r.bias === "BULL" ? r.hi10 : r.lo10;
+        const d = Math.abs((trg - ltp) / ltp) * 100;
+        if(d < minD){ minD = d; best = {s, msg: `🎯 CLOSEST SQUEEZE BREAKOUT: ${SHORT[s]} (${r.bias} SQZ • ${d.toFixed(1)}% to trigger)`}; }
+      }
+    }
+  }
+  if(!best) best = {s: "BTCUSDT", msg: "📡 Watching 9 coins live — Tap any SQZ or ACTIVE coin for exact broker ticket"};
+  hotCoinSym = best.s;
+  const ht = document.getElementById("hotTxt"), hb = document.getElementById("hotBtn");
+  if(ht) ht.innerHTML = best.msg;
+  if(hb) hb.textContent = `Open ${SHORT[best.s]} →`;
+}
 function toast(msg){
   const el = document.getElementById("toast");
   el.textContent = msg; el.style.display = "block";
@@ -1297,6 +1351,7 @@ function copyOrderTicket(){
     : (p.eng === "SUB4H" ? `\nPyr Add-1 (+1.1R): ${fmtPx(p.add1Px,selCoin)}\nExit: ${p.exitHint}` : `\nExit: ${p.exitHint}`);
   const txt = `RUDRA ${p.eng} ORDER [${mLbl}]\n${selCoin} ${sLbl} (${p.lev}x Isolated)\nEntry: ${fmtPx(p.entry,selCoin)} | Qty: ${p.qty.toFixed(4)} ($${p.notional.toFixed(0)})\nHard SL: ${fmtPx(p.sl,selCoin)} (Risk ~$${p.riskUsd.toFixed(1)})${tpLine}`;
   if(navigator.clipboard && navigator.clipboard.writeText){
+    trackEvt('copy_ticket');
     navigator.clipboard.writeText(txt).then(() => toast("Broker Order Ticket Copied!"));
   }else{ toast("Copied: " + sLbl + " " + SHORT[selCoin]); }
 }
@@ -1491,7 +1546,7 @@ function onSizingChange(){
 function recomputeEngines(){
   duoState = runHtfDuoEngine(winDays);
   turtState = runTurtleEngine(winDays);
-  renderHero(); renderCoinStrip(); renderRadarTable(); renderSelectedMeta(); renderTrackers(); drawEngineLevels();
+  renderHero(); renderHotBar(); renderCoinStrip(); renderRadarTable(); renderSelectedMeta(); renderTrackers(); drawEngineLevels();
 }
 function switchVenue(){
   venue = (venue === "bybit") ? "binance" : "bybit";
