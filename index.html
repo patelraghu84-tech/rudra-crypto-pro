@@ -212,6 +212,16 @@
   }
 })();
 </script>
+
+<!-- RUDRA_CRYPTO_PWA_HEAD -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<meta name="theme-color" content="#070b13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /RUDRA_CRYPTO_PWA_HEAD -->
 </head>
 <body>
 <div class="wrap">
@@ -475,7 +485,7 @@
   </div>
 
   <div class="disc">
-    100% Client-Side Render Static Desk (0 MB RAM • 0 Sleep • ₹0). Audited v4 Chronological Engine: HTF Duo AGG-100 (SUB 4H + SQZ 1D) &amp; American Turtle CTA v4 with Live Tick WebSockets and TradingView Charts. Educational analytics only.
+    100% Client-Side GitHub Pages Static Desk (0 MB RAM • 0 Sleep • ₹0). Audited v4 Chronological Engine: HTF Duo AGG-100 (SUB 4H + SQZ 1D) &amp; American Turtle CTA v4 with Live Tick WebSockets and TradingView Charts. Educational analytics only.
   </div>
 </div>
 <div id="toast" class="toast">Done!</div>
@@ -1842,5 +1852,37 @@ setInterval(() => {
 
 boot();
 </script>
+
+<!-- RUDRA_CRYPTO_PWA_SW -->
+<button id="rudraCryptoInstallBtn" type="button" style="display:none;position:fixed;right:12px;bottom:14px;z-index:9999;padding:8px 13px;border-radius:999px;border:1px solid #38bdf8;background:linear-gradient(90deg,#0284c7,#1d4ed8);color:#fff;font-weight:800;font-size:12px;box-shadow:0 6px 18px rgba(2,132,199,.45);cursor:pointer">📲 Install App</button>
+<script>
+(function(){
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js", {scope: "./"}).catch(function(){});
+  }
+  var dp = null;
+  var btn = document.getElementById("rudraCryptoInstallBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    dp = e;
+    if(btn) btn.style.display = "inline-flex";
+  });
+  window.addEventListener("appinstalled", function(){
+    dp = null;
+    if(btn) btn.style.display = "none";
+  });
+  if(btn){
+    btn.addEventListener("click", function(){
+      if(!dp) return;
+      dp.prompt();
+      dp.userChoice.then(function(){
+        dp = null;
+        btn.style.display = "none";
+      }).catch(function(){});
+    });
+  }
+})();
+</script>
+<!-- /RUDRA_CRYPTO_PWA_SW -->
 </body>
 </html>
